@@ -1,0 +1,3073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Bank Egypt (MBE) — Leadership Transformation Outcome Dashboard</title>
+<style>
+  :root {
+    --navy: #11283B;
+    --navy-light: #1B3B56;
+    --teal: #117785;
+    --teal-soft: #E6F2F4;
+    --bg: #F3F6F7;
+    --panel: #FFFFFF;
+    --green: #198754;
+    --green-soft: #E8F5EE;
+    --amber: #B7791F;
+    --amber-soft: #FDF5E6;
+    --red: #C0392B;
+    --red-soft: #FDECEA;
+    --text-primary: #14222E;
+    --text-secondary: #536473;
+    --text-muted: #7B8A97;
+    --border: #DCE3E8;
+    --border-strong: #C5D0D8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.4;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .top-header {
+    background-color: var(--navy);
+    color: #FFFFFF;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--teal);
+  }
+
+  .header-left h1 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+  }
+
+  .header-left .bank-name {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9BB4C7;
+    margin-bottom: 1px;
+  }
+
+  .period-badge {
+    background-color: var(--teal);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 3px;
+  }
+
+  /* Filter Bar */
+  .filter-bar {
+    background-color: var(--panel);
+    padding: 8px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .filter-group-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .filter-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .filter-item label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .filter-item select {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-primary);
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 5px 28px 5px 9px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311283B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+    background-size: 13px;
+    min-width: 155px;
+  }
+
+  .filter-item.journey-select select {
+    border-color: var(--teal);
+    background-color: #F7FBFC;
+    font-weight: 600;
+    color: var(--navy);
+    min-width: 225px;
+  }
+
+  .filter-item select:focus,
+  .btn-reset:focus,
+  .btn-method:focus,
+  .btn-inline:focus,
+  .kpi-card:focus,
+  .action-btn:focus,
+  .modal-close:focus,
+  [tabindex="0"]:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  .btn-reset {
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--navy);
+    background-color: #EEF2F5;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 5px 11px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .btn-reset:hover {
+    background-color: #E1E7EC;
+  }
+
+  .filter-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .status-legend {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot.green { background-color: var(--green); }
+  .dot.amber { background-color: var(--amber); }
+  .dot.red { background-color: var(--red); }
+
+  .btn-method {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    background-color: #F7FBFC;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+
+  .btn-method:hover {
+    background-color: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  /* Main Container */
+  .dashboard-container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 14px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .view-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .active-view-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* Grid Rows */
+  .kpi-grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .kpi-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .kpi-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .mid-grid-overall {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 12px;
+  }
+
+  .mid-grid-onboarding {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 12px;
+  }
+
+  .mid-grid-service {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 12px;
+  }
+
+  /* Panels */
+  .panel {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .panel-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .panel-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* KPI Card */
+  .kpi-card {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    border-radius: 4px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+
+  .kpi-card:hover {
+    background-color: #FAFCFD;
+    border-color: var(--teal);
+  }
+
+  .kpi-card.status-green { border-top-color: var(--green); }
+  .kpi-card.status-amber { border-top-color: var(--amber); }
+  .kpi-card.status-red { border-top-color: var(--red); }
+  .kpi-card.status-neutral { border-top-color: var(--teal); }
+
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+
+  .kpi-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+
+  .status-pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .status-pill.green {
+    background-color: var(--green-soft);
+    color: var(--green);
+  }
+  .status-pill.amber {
+    background-color: var(--amber-soft);
+    color: var(--amber);
+  }
+  .status-pill.red {
+    background-color: var(--red-soft);
+    color: var(--red);
+  }
+  .status-pill.neutral {
+    background-color: #EEF2F5;
+    color: var(--text-secondary);
+  }
+
+  .kpi-main-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 2px 0 6px;
+  }
+
+  .kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .kpi-value.compact-dual {
+    font-size: 21px;
+  }
+
+  .kpi-value .unit {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-left: 2px;
+  }
+
+  .kpi-variance {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background-color: #F2F5F7;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .kpi-variance.pos { color: var(--green); background-color: var(--green-soft); }
+  .kpi-variance.neg { color: var(--amber); background-color: var(--amber-soft); }
+  .kpi-variance.crit { color: var(--red); background-color: var(--red-soft); }
+
+  .kpi-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 10px;
+    margin-bottom: 7px;
+  }
+
+  .kpi-meta span strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .kpi-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #EEF2F5;
+    padding-top: 6px;
+    margin-top: auto;
+    gap: 8px;
+    min-height: 31px;
+  }
+
+  .kpi-foot-note {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .sparkline-box {
+    width: 84px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  /* Charts */
+  .chart-container {
+    width: 100%;
+    position: relative;
+  }
+
+  .chart-highlight-banner {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background-color: var(--amber-soft);
+    border-left: 3px solid var(--amber);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #7D5112;
+  }
+
+  .alert-strip {
+    margin-top: auto;
+    padding: 8px 10px;
+    background-color: #F8FAFB;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .alert-strip-main {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .alert-strip-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 1px;
+  }
+
+  .btn-inline {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    background: #FFFFFF;
+    border: 1px solid var(--teal);
+    border-radius: 3px;
+    padding: 4px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-inline:hover {
+    background-color: var(--teal-soft);
+  }
+
+  .alert-link-btn {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--amber);
+    background: none;
+    border: none;
+    padding: 0;
+    text-decoration: underline;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .alert-link-btn:hover {
+    color: #8A5812;
+  }
+
+  /* Supporting Indicators Groups */
+  .support-groups-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    height: 100%;
+  }
+
+  .support-col {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #EEF2F5;
+    padding-right: 12px;
+  }
+
+  .support-col:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .support-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--teal);
+    margin-bottom: 7px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #EEF2F5;
+  }
+
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 5px 0;
+    border-bottom: 1px dashed #F0F3F5;
+    gap: 8px;
+  }
+
+  .metric-row:last-child {
+    border-bottom: none;
+  }
+
+  .metric-label {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+
+  .metric-sublabel {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .metric-val {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .metric-val.amber { color: var(--amber); }
+  .metric-val.green { color: var(--green); }
+  .metric-val.muted { color: var(--text-muted); font-weight: 500; }
+
+  /* Management Actions List */
+  .action-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .action-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    background-color: #F9FBFC;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--navy);
+    border-radius: 3px;
+    padding: 8px 11px;
+    cursor: pointer;
+    gap: 10px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .action-btn:hover {
+    background-color: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  .action-btn.priority-amber { border-left-color: var(--amber); }
+  .action-btn.priority-red { border-left-color: var(--red); }
+
+  .action-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .action-meta {
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .action-chevron {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .stacked-charts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .unavailable-box {
+    padding: 36px 16px;
+    text-align: center;
+    color: var(--text-secondary);
+    background: #F8FAFB;
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+    margin: auto 0;
+  }
+
+  /* Tooltip */
+  .chart-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background-color: var(--navy);
+    color: #FFFFFF;
+    padding: 8px 11px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    z-index: 1000;
+    max-width: 280px;
+    display: none;
+    border: 1px solid #2A4A66;
+  }
+
+  .chart-tooltip strong {
+    color: #8CD3DE;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(17, 40, 59, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 900;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-dialog {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    border-top: 4px solid var(--navy);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 18px 22px;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .modal-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .modal-close {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: #F2F5F7;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+
+  .modal-close:hover {
+    background-color: #E4E9ED;
+    color: var(--navy);
+  }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .modal-stat {
+    background-color: #F7F9FA;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 10px;
+  }
+
+  .modal-stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .modal-stat-val {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-top: 2px;
+  }
+
+  .modal-section {
+    margin-bottom: 11px;
+  }
+
+  .modal-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .modal-text {
+    font-size: 12.5px;
+    color: var(--text-primary);
+    line-height: 1.45;
+  }
+
+  .modal-list {
+    padding-left: 16px;
+    font-size: 12.5px;
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+
+  .modal-list li {
+    margin-bottom: 4px;
+  }
+
+  .tag-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .tag-confirmed { background-color: #E3EFF2; color: var(--navy); }
+  .tag-research { background-color: #EEF2F5; color: var(--text-secondary); }
+  .tag-hypothesis { background-color: var(--amber-soft); color: var(--amber); }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .mini-table th, .mini-table td {
+    text-align: left;
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mini-table th {
+    background-color: #F4F7F9;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* Footer */
+  .dashboard-footer {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 10px 24px 16px;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 1200px) {
+    .kpi-grid-5 { grid-template-columns: repeat(3, 1fr); }
+    .mid-grid-overall, .mid-grid-onboarding, .mid-grid-service, .bottom-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .kpi-grid-5, .kpi-grid-4, .kpi-grid-3, .support-groups-3 {
+      grid-template-columns: 1fr;
+    }
+    .support-col {
+      border-right: none;
+      border-bottom: 1px solid #EEF2F5;
+      padding-right: 0;
+      padding-bottom: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-left">
+    <div class="bank-name">Meridian Bank Egypt (MBE)</div>
+    <h1>Leadership Transformation Outcome Dashboard</h1>
+  </div>
+  <div class="period-badge" id="headerPeriodBadge">Month 12 — End of Q4</div>
+</header>
+
+<section class="filter-bar" aria-label="Dashboard Filters">
+  <div class="filter-group-row">
+    <div class="filter-item journey-select">
+      <label for="filterJourney">Journey</label>
+      <select id="filterJourney">
+        <option value="overall" selected>Overall Transformation</option>
+        <option value="onboarding">Digital Onboarding &amp; Activation</option>
+        <option value="service">Customer Service &amp; Complaints</option>
+      </select>
+    </div>
+
+    <div class="filter-item">
+      <label for="filterPeriod">Reporting Period</label>
+      <select id="filterPeriod">
+        <option value="M6">Month 6 (End of Q2)</option>
+        <option value="M9">Month 9 (End of Q3)</option>
+        <option value="M12" selected>Month 12 — End of Q4</option>
+      </select>
+    </div>
+
+    <div class="filter-item">
+      <label for="filterCompare">Compare To</label>
+      <select id="filterCompare">
+        <option value="plan" selected>Period Plan</option>
+        <option value="baseline">Baseline</option>
+        <option value="target">Month 24 Target</option>
+      </select>
+    </div>
+
+    <button type="button" class="btn-reset" id="btnReset">Reset Filters</button>
+  </div>
+
+  <div class="filter-right-controls">
+    <div class="status-legend" aria-label="Status Legend">
+      <span class="legend-item"><span class="dot green"></span>Green — On track</span>
+      <span class="legend-item"><span class="dot amber"></span>Amber — Watch</span>
+      <span class="legend-item"><span class="dot red"></span>Red — Critical</span>
+    </div>
+    <button type="button" class="btn-method" id="btnMethodology" aria-label="View Status Methodology">Status Rules</button>
+  </div>
+</section>
+
+<main class="dashboard-container" id="dashboardRoot"></main>
+
+<footer class="dashboard-footer">
+  Meridian Bank Egypt | Illustrative sample data [A]
+</footer>
+
+<div class="chart-tooltip" id="chartTooltip" role="tooltip"></div>
+
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div class="modal-kicker" id="modalKicker">Detail</div>
+        <h2 class="modal-title" id="modalTitle">Title</h2>
+      </div>
+      <button type="button" class="modal-close" id="modalCloseBtn">Close</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  const PERIOD_ORDER = ["Baseline", "M6", "M9", "M12"];
+  const PERIOD_MONTHS = {
+    Baseline: 0,
+    M6: 6,
+    M9: 9,
+    M12: 12
+  };
+  const PERIOD_LABELS = {
+    Baseline: "Month 0 (Baseline)",
+    M6: "Month 6 (End of Q2)",
+    M9: "Month 9 (End of Q3)",
+    M12: "Month 12 — End of Q4"
+  };
+  const PERIOD_SHORT = {
+    Baseline: "M0",
+    M6: "M6",
+    M9: "M9",
+    M12: "M12"
+  };
+
+  const KPI_DATA = {
+    onboarding_completion: {
+      id: "onboarding_completion",
+      title: "Onboarding Completion",
+      unit: "%",
+      higherIsBetter: true,
+      type: "progress",
+      baseline: 60,
+      target24: 75,
+      plan: { M6: 63.75, M9: 65.625, M12: 67.5 },
+      actual: { Baseline: 60, M6: 62.5, M9: 64.8, M12: 66 },
+      periodFootNote: {
+        M6: "Baseline estimated (60%)",
+        M9: "Linear plan: 65.6%",
+        M12: "Largest drop-off: 12 before documents"
+      },
+      definition: "Customers who complete onboarding with an active account divided by customers who start digital onboarding, multiplied by 100.",
+      sourceSystem: "Digital channel events, onboarding workflow records and Oracle FLEXCUBE (via governed Gold data layer).",
+      relatedActionId: "act_ob_dropoff",
+      dataOrigin: "Baseline (60%), Month 12 actual (66%), Month 12 plan (67.5%) and Month 24 target (75%) from MBE Project Document [A]; Month 6 and Month 9 are illustrative historical series."
+    },
+    time_to_active: {
+      id: "time_to_active",
+      title: "Median Time to Active Account",
+      unit: "days",
+      higherIsBetter: false,
+      type: "progress",
+      baseline: 10,
+      target24: 2,
+      plan: { M6: 8, M9: 7, M12: 6 },
+      actual: { Baseline: 10, M6: 8.5, M9: 7.5, M12: 7 },
+      periodFootNote: {
+        M6: "2-day target requires CBE eKYC",
+        M9: "2-day target requires CBE eKYC",
+        M12: "Gate G3: eKYC approval pending"
+      },
+      definition: "Median elapsed time from a complete, eligible application to an active digital account. Physical card delivery is excluded. The two-day target depends on CBE eKYC approval and implementation.",
+      sourceSystem: "Digital channel events, onboarding workflow records and Oracle FLEXCUBE.",
+      relatedActionId: "act_g3_ekyc",
+      dataOrigin: "Baseline (10 days), Month 12 actual (7 days), Month 12 plan (6 days) and Month 24 target (2 days) from MBE Project Document [A]; Month 6 and Month 9 are illustrative historical series."
+    },
+    fcr: {
+      id: "fcr",
+      title: "First-Contact Resolution",
+      unit: "%",
+      higherIsBetter: true,
+      type: "progress",
+      baseline: 60,
+      target24: 75,
+      plan: { M6: 63.75, M9: 65.625, M12: 67.5 },
+      actual: { Baseline: 60, M6: 63, M9: 65.5, M12: 67 },
+      periodFootNote: {
+        M6: "Formal complaints excluded",
+        M9: "Formal complaints excluded",
+        M12: "Formal complaints excluded"
+      },
+      definition: "Inquiries and service requests resolved at first contact divided by all inquiries and service requests, multiplied by 100. Formal complaints are excluded.",
+      sourceSystem: "Microsoft Dynamics 365 and Avaya contact center records.",
+      relatedActionId: "act_svc_routing",
+      dataOrigin: "Baseline (60%), Month 12 actual (67%), Month 12 plan (67.5%) and Month 24 target (75%) from MBE Project Document [A]; Month 6 and Month 9 are illustrative historical series."
+    },
+    complaint_ref: {
+      id: "complaint_ref",
+      title: "Complaint Reference Compliance",
+      unit: "%",
+      higherIsBetter: true,
+      type: "compliance",
+      baseline: null,
+      target24: 100,
+      plan: { M6: 100, M9: 100, M12: 100 },
+      actual: { Baseline: null, M6: 94, M9: 97, M12: 98 },
+      periodFootNote: {
+        M6: "CBE rule: <= 2 working days",
+        M9: "CBE rule: <= 2 working days",
+        M12: "CBE rule: <= 2 working days"
+      },
+      definition: "Percentage of formal complaints receiving a unique reference number immediately or within a maximum of two working days under CBE consumer protection rules.",
+      sourceSystem: "Microsoft Dynamics 365 complaint records and deadline audit trail.",
+      relatedActionId: "act_cmp_deadlines",
+      dataOrigin: "Baseline not measured; Month 12 actual (98%) and 100% regulatory standard from MBE Project Document [A]; Month 6 and Month 9 are illustrative historical series."
+    },
+    complaint_answer: {
+      id: "complaint_answer",
+      title: "Complaint Answer Compliance",
+      unit: "%",
+      higherIsBetter: true,
+      type: "compliance",
+      baseline: null,
+      target24: 100,
+      plan: { M6: 100, M9: 100, M12: 100 },
+      actual: { Baseline: null, M6: 91, M9: 94, M12: 96 },
+      periodFootNote: {
+        M6: "CBE rule: <= 15 business days",
+        M9: "CBE rule: <= 15 business days",
+        M12: "CBE rule: <= 15 business days"
+      },
+      definition: "Percentage of formal complaints receiving a written answer within the applicable regulatory deadline, normally 15 business days, subject to applicable third-party transaction exceptions.",
+      sourceSystem: "Microsoft Dynamics 365 complaint records and deadline audit trail.",
+      relatedActionId: "act_cmp_deadlines",
+      dataOrigin: "Baseline not measured; Month 12 actual (96%) and 100% regulatory standard from MBE Project Document [A]; Month 6 and Month 9 are illustrative historical series."
+    },
+    cost_to_serve: {
+      id: "cost_to_serve",
+      title: "Cost-to-Serve Index",
+      unit: "index",
+      higherIsBetter: false,
+      type: "progress",
+      baseline: 100,
+      target24: 80,
+      plan: { M6: 95, M9: 92.5, M12: 90 },
+      actual: { Baseline: 100, M6: 96, M9: 94, M12: 92 },
+      periodFootNote: {
+        M6: "Lower is better (Baseline = 100)",
+        M9: "Lower is better (Baseline = 100)",
+        M12: "4 / 5 index points realized (80%)"
+      },
+      definition: "Cost per onboarded account and cost per resolved contact, expressed through the project's index-based measurement approach (100 = annual baseline cost of running both journeys).",
+      sourceSystem: "Finance ledger and governed journey-cost model.",
+      relatedActionId: "act_rebaseline",
+      dataOrigin: "Baseline (100), Month 12 actual (92), Month 12 plan (90) and Month 24 target (80) from MBE Project Document [A]; Month 6 and Month 9 are illustrative historical series."
+    },
+    digital_adoption: {
+      id: "digital_adoption",
+      title: "Digital Account Adoption",
+      unit: "%",
+      higherIsBetter: true,
+      type: "supporting_no_target",
+      baseline: null,
+      target24: null,
+      plan: { M6: null, M9: null, M12: null },
+      actual: { Baseline: null, M6: null, M9: null, M12: 41 },
+      periodFootNote: {
+        M6: "Data unavailable",
+        M9: "Data unavailable",
+        M12: "No approved target"
+      },
+      definition: "Percentage of total new accounts opened through digital channels. Supporting adoption indicator without an approved numeric target in the MBE Project Document.",
+      sourceSystem: "Digital channel events, onboarding workflow records and Oracle FLEXCUBE.",
+      relatedActionId: "act_ob_monitor",
+      dataOrigin: "Month 12 illustrative value (41%) from MBE Project Document [A]. Earlier period figures and numeric targets are not established."
+    }
+  };
+
+  const FUNNEL_M12 = [
+    {
+      stage: "Applications started",
+      count: 100,
+      loss: 0,
+      prevCount: 100,
+      summary: "Cohort starting point of 100 initiated digital account applications in Month 12 [A].",
+      causes: [
+        { text: "Website performance degradation and crashes during high-traffic marketing campaigns.", basis: "Confirmed case problem" },
+        { text: "Absence of save-and-resume or visible step progress tracking.", basis: "Hypothesis requiring validation" }
+      ],
+      note: "Stage counts show progression across the funnel and do not distinguish permanent abandonment from paused applications or branch channel switching."
+    },
+    {
+      stage: "Documents submitted",
+      count: 88,
+      loss: 12,
+      prevCount: 100,
+      isLargestLoss: true,
+      summary: "88 of 100 applicants submit required documents; 12 customers do not progress from application start — the largest absolute stage loss.",
+      causes: [
+        { text: "Website instability during campaign peaks interrupting online form completion.", basis: "Confirmed case problem" },
+        { text: "Document-heavy onboarding steps and unclear missing-document prompts.", basis: "Research-supported potential cause" },
+        { text: "Lack of save-and-resume functionality requiring applicants to restart incomplete sessions.", basis: "Hypothesis requiring validation" }
+      ],
+      note: "Website instability is a documented case problem, but it is not proven to be the sole cause of these 12 sample losses without funnel event telemetry."
+    },
+    {
+      stage: "Identity verified",
+      count: 78,
+      loss: 10,
+      prevCount: 88,
+      summary: "78 of 88 document submitters complete identity verification; 10 customers do not progress.",
+      causes: [
+        { text: "Remote eKYC via the DFI platform (Haweya) awaits CBE approval at Gate G3; branch-assisted verification remains required.", basis: "Confirmed regulatory dependency" },
+        { text: "Fragmented customer identifiers and records across FLEXCUBE and CRM requiring manual reconciliation.", basis: "Confirmed case problem" }
+      ],
+      note: "Remote digital identity verification cannot go live until CBE approval and DFI connection are confirmed."
+    },
+    {
+      stage: "Decision made",
+      count: 70,
+      loss: 8,
+      prevCount: 78,
+      summary: "70 of 78 verified applicants reach the decision stage; 8 customers do not progress (pending review, withdrawn or declined).",
+      causes: [
+        { text: "Fragmented customer records slowing duplicate and screening checks across systems.", basis: "Confirmed case problem" },
+        { text: "Manual KYC/AML due-diligence handoffs between branch, compliance and operations.", basis: "Hypothesis requiring validation" }
+      ],
+      note: "70 decisions made reflects applicants reaching a decision outcome and does not imply that all 70 were approvals, nor does the funnel dataset specify rejection or withdrawal breakdowns."
+    },
+    {
+      stage: "Active accounts",
+      count: 66,
+      loss: 4,
+      prevCount: 70,
+      summary: "66 of the 70 customers reaching the decision stage progressed to an active account (66% overall onboarding completion).",
+      causes: [
+        { text: "Fragmented customer records delaying CRM and core account synchronization.", basis: "Confirmed case problem" },
+        { text: "Multi-step post-decision activation across digital and assisted channels.", basis: "Hypothesis requiring validation" }
+      ],
+      note: "Physical card delivery is tracked separately from digital account activation."
+    }
+  ];
+
+  const WEEKLY_COMPLIANCE_M12 = [
+    { week: "W1", value: 93 },
+    { week: "W2", value: 94 },
+    { week: "W3", value: 94 },
+    { week: "W4", value: 95 },
+    { week: "W5", value: 96 },
+    { week: "W6", value: 95 },
+    { week: "W7", value: 97 },
+    { week: "W8", value: 97 },
+    { week: "W9", value: 96 },
+    { week: "W10", value: 98 },
+    { week: "W11", value: 97 },
+    { week: "W12", value: 98 }
+  ];
+
+  const OPEN_CASES_80_ALERT = {
+    M6: null,
+    M9: null,
+    M12: 14
+  };
+
+  const SUPPORTING_M12 = {
+    ai: [
+      { label: "Staff approval of AI-generated replies", sub: "Illustrative controlled-testing indicator", value: "100%", tone: "green" },
+      { label: "AI routing accuracy", sub: "Illustrative controlled-testing indicator", value: "91%", tone: "" },
+      { label: "Customer AI assistant", sub: "Gated at G4 (end of Q6)", value: "Not live", tone: "muted" }
+    ],
+    cloud: [
+      { label: "Website availability", sub: "AWS monitoring", value: "99.9%", tone: "green" },
+      { label: "Campaign peaks handled", sub: "Elastic front end", value: "3 / 3", tone: "green" },
+      { label: "Records stored outside Egypt", sub: "Local-control boundary", value: "0", tone: "green" }
+    ],
+    value: [
+      { label: "Benefits realization", sub: "Cumulative realized vs. M12 plan", value: "4 / 5 index points — 80%", tone: "amber" },
+      { label: "Digital account adoption", sub: "No approved target", value: "41%", tone: "" },
+      { label: "Agents using shared view", sub: "Omnichannel service adoption", value: "72%", tone: "" }
+    ]
+  };
+
+  const EXECUTIVE_ACTIONS = {
+    overall: {
+      M6: [
+        {
+          id: "act_m6_baseline",
+          title: "Validate baseline re-measurement and Gold data readiness",
+          meta: "Gate G1 Follow-up · Proposed role: Data Governance Lead",
+          priority: "amber",
+          issue: "Initial journey baselines (60% onboarding completion, 10 days activation, 60% FCR, 100 cost-to-serve index) were estimated from external benchmarks; empirical baseline verification was a G1 pass condition at the end of Q1.",
+          evidence: "At Month 6, onboarding completion is 62.5% (66.7% of expected improvement achieved — Watch) and median activation time is 8.5 days (75.0% of expected improvement achieved — Watch).",
+          accountable: "Data Governance Lead and Transformation Office (proposed roles).",
+          decision: "Confirm empirical baseline reconciliation in the governed Gold data layer (assumed operational in this scenario) and escalate any material variance for governance review.",
+          gate: "Gate G1 Follow-up / End of Q2"
+        },
+        {
+          id: "act_m6_cmp",
+          title: "Enforce complaint reference and answer clock tracking",
+          meta: "Regulatory SLA · Proposed role: Head of Customer Complaints",
+          priority: "red",
+          issue: "At Month 6, complaint reference compliance is 94% and answer compliance is 91%, both below the 100% CBE regulatory standard (Critical status, <95%).",
+          evidence: "CBE consumer protection rules mandate issuing a reference number within 2 working days and an initial answer normally within 15 business days.",
+          accountable: "Head of Customer Complaints (proposed role, reporting to Compliance).",
+          decision: "Enforce automated Dynamics 365 clock logging across all intake channels and activate the internal 80% deadline warning control.",
+          gate: "Horizon 1 Operational Control"
+        },
+        {
+          id: "act_m6_ekyc",
+          title: "Track CBE DFI (Haweya) regulatory engagement for eKYC",
+          meta: "Gate G3 Preparation · Proposed role: Head of Risk & Compliance",
+          priority: "neutral",
+          issue: "Reaching the Month 24 target of 2 days to active account requires CBE approval and connection to Egypt's Digital Financial Identity (Haweya) platform.",
+          evidence: "Month 6 median time to active account stands at 8.5 days against the 8.0-day linear plan.",
+          accountable: "Head of Risk & Compliance and Head of Digital Onboarding (proposed roles).",
+          decision: "Maintain formal CBE regulatory alignment ahead of the Gate G3 decision at the end of Q4 while building save-and-resume and branch-assisted fallback flows.",
+          gate: "Gate G3 Preparation (End of Q4)"
+        }
+      ],
+      M9: [
+        {
+          id: "act_m9_cmp",
+          title: "Close remaining complaint deadline compliance gap",
+          meta: "Regulatory SLA · Proposed role: Head of Customer Complaints",
+          priority: "amber",
+          issue: "Complaint reference compliance improved to 97% and answer compliance to 94% at Month 9, remaining below the mandatory 100% CBE standard.",
+          evidence: "Reference compliance is in Watch (95–<100%) and answer compliance remains Critical (<95%) at Month 9.",
+          accountable: "Head of Customer Complaints (proposed role, reporting to Compliance).",
+          decision: "Prioritize overdue cross-departmental complaint handoffs in Dynamics 365 and enforce supervisor escalation at the internal 80% elapsed-time alert line.",
+          gate: "End of Q3 Compliance Review"
+        },
+        {
+          id: "act_m9_g3prep",
+          title: "Prepare Gate G3 readiness package for eKYC and assisted fallback",
+          meta: "Gate G3 Prep · Proposed role: Head of Digital Onboarding",
+          priority: "amber",
+          issue: "Median time to active account is 7.5 days against the 7.0-day Month 9 plan (83.3% of expected improvement achieved — Watch).",
+          evidence: "Onboarding completion stands at 64.8% (85.3% of expected improvement achieved — Watch). Remote eKYC remains dependent on CBE approval.",
+          accountable: "Head of Digital Onboarding and Head of Risk & Compliance (proposed roles).",
+          decision: "Verify DFI integration readiness and confirm that save-and-resume and branch-assisted onboarding can launch independently at the end of Q4 if CBE approval is still pending.",
+          gate: "Gate G3 Preparation (End of Q4)"
+        },
+        {
+          id: "act_m9_baseline",
+          title: "Resolve overdue baseline validation items",
+          meta: "Governance · Proposed role: Data Governance Lead",
+          priority: "neutral",
+          issue: "Empirical baseline validation was a pass condition for Gate G1 at the end of Q1; any unverified baseline assumptions at Month 9 are overdue.",
+          evidence: "Cost-to-serve index is 94 against the 92.5 Month 9 plan (80.0% of expected improvement achieved — Watch).",
+          accountable: "Data Governance Lead and Finance (proposed roles).",
+          decision: "Complete overdue baseline verification using operational event logs and report any required target recalibration to leadership.",
+          gate: "Overdue Gate G1 Condition"
+        }
+      ],
+      M12: [
+        {
+          id: "act_g3_ekyc",
+          title: "G3 — Review eKYC approval and DFI readiness",
+          meta: "Gate G3 (End of Q4) · Proposed role: Risk, Compliance & Digital Onboarding",
+          priority: "amber",
+          issue: "Median time to active account is 7.0 days against the 6.0-day Month 12 plan (75.0% of expected improvement achieved — Watch). Reaching the 2-day Month 24 target depends on CBE approval and DFI (Haweya) connection.",
+          evidence: "CBE issued DFI/eKYC rules requiring formal approval before launch; in this illustrative Month 12 scenario, approval status remains pending.",
+          accountable: "Head of Risk & Compliance and Head of Digital Onboarding (proposed roles).",
+          decision: "Confirm CBE approval and DFI connection status at Gate G3 (end of Q4). Delay remote digital identity verification if approval is unavailable and deploy save-and-resume with assisted branch onboarding.",
+          gate: "Gate G3 — End of Q4"
+        },
+        {
+          id: "act_cmp_deadlines",
+          title: "Prioritize complaint deadline recovery",
+          meta: "Regulatory SLA · Proposed role: Head of Customer Complaints",
+          priority: "amber",
+          issue: "Complaint reference compliance is 98% and answer compliance is 96% against the mandatory 100% CBE standard (Watch). 14 open complaints have reached the internal 80% deadline alert threshold.",
+          evidence: "CBE rules require reference numbers within 2 working days and initial answers normally within 15 business days. The 80% alert is an internal MBE preventive control.",
+          accountable: "Head of Customer Complaints (proposed role, reporting to Compliance).",
+          decision: "Assign immediate case ownership and daily escalation for the 14 open cases at the 80% alert line and enforce deadline tracking across all complaint queues.",
+          gate: "Immediate Operational Control"
+        },
+        {
+          id: "act_ai_pilot",
+          title: "Review controlled AI assistant pilot readiness",
+          meta: "Gate G4 Prep (End of Q6) · Proposed role: Head of Digital Channels",
+          priority: "neutral",
+          issue: "Controlled testing of internal complaint triage shows 100% human approval of draft replies and 91% routing accuracy, while the customer-facing AI assistant is not live.",
+          evidence: "First-contact resolution is 67% (93.3% of expected improvement achieved — On track). Gate G4 at the end of Q6 governs customer-facing AI assistant progression.",
+          accountable: "Head of Digital Channels and Head of Risk & Compliance (proposed roles).",
+          decision: "Continue controlled pilot evaluation toward Gate G4 (end of Q6), subject to meeting the agreed Arabic accuracy threshold and passing required red-team testing.",
+          gate: "Gate G4 — End of Q6"
+        },
+        {
+          id: "act_rebaseline",
+          title: "Resolve overdue baseline revalidation",
+          meta: "Overdue Gate G1 Condition · Proposed role: Data Governance Lead",
+          priority: "neutral",
+          issue: "Baseline measurement was a pass condition for Gate G1 at the end of Q1. Any remaining unverified baselines at Month 12 are overdue and require formal revalidation.",
+          evidence: "Cost-to-serve index is 92 against the 90 Month 12 plan (80.0% of expected improvement achieved — Watch; 4 of 5 planned benefit index points realized).",
+          accountable: "Data Governance Lead and Transformation Office (proposed roles).",
+          decision: "Complete overdue baseline revalidation against governed Gold layer records (assumed operational in this scenario) and submit any variance to governance.",
+          gate: "Overdue Gate G1 Pass Condition"
+        }
+      ]
+    },
+    onboarding: {
+      M6: [
+        {
+          id: "act_m6_ob_stability",
+          title: "Stabilize digital front end and instrument funnel stages",
+          meta: "Horizon 1 · Proposed role: Head of Digital Onboarding",
+          priority: "amber",
+          issue: "Onboarding completion at Month 6 is 62.5% against the 63.75% plan (66.7% of expected improvement achieved — Watch). Stage-by-stage funnel counts are not yet available for Month 6.",
+          evidence: "Website degradation during marketing campaigns and fragmented customer records are confirmed case problems.",
+          accountable: "Head of Digital Onboarding and IT Delivery Lead (proposed roles).",
+          decision: "Verify elastic front-end stability during campaigns and capture end-to-end funnel event telemetry across application start, document submission, verification and activation.",
+          gate: "Horizon 1 Delivery Milestone"
+        },
+        {
+          id: "act_m6_ob_ekyc",
+          title: "Advance CBE eKYC approval and save-and-resume design",
+          meta: "Gate G3 Prep · Proposed role: Risk, Compliance & Digital Onboarding",
+          priority: "neutral",
+          issue: "Median time to active account is 8.5 days against the 8.0-day Month 6 plan (75.0% of expected improvement achieved — Watch).",
+          evidence: "Reaching the 2-day Month 24 target depends on CBE approval and DFI (Haweya) connection.",
+          accountable: "Head of Risk & Compliance and Head of Digital Onboarding (proposed roles).",
+          decision: "Progress CBE approval submissions while building save-and-resume and branch-assisted onboarding continuity.",
+          gate: "Gate G3 Preparation (End of Q4)"
+        }
+      ],
+      M9: [
+        {
+          id: "act_m9_ob_funnel",
+          title: "Audit pre-verification friction and prepare Gate G3 contingency",
+          meta: "Gate G3 Prep · Proposed role: Head of Digital Onboarding",
+          priority: "amber",
+          issue: "Onboarding completion is 64.8% (85.3% of expected improvement achieved — Watch) and activation time is 7.5 days (83.3% of expected improvement achieved — Watch).",
+          evidence: "Stage-by-stage funnel breakdown is unavailable for Month 9; remote eKYC approval remains pending ahead of Gate G3.",
+          accountable: "Head of Digital Onboarding and Head of Branch Operations (proposed roles).",
+          decision: "Prepare Gate G3 readiness review at the end of Q4 and confirm branch-assisted fallback procedures if remote eKYC approval is delayed.",
+          gate: "Gate G3 Preparation (End of Q4)"
+        }
+      ],
+      M12: [
+        {
+          id: "act_ob_dropoff",
+          title: "Review document-stage drop-offs",
+          meta: "Conversion Funnel · Proposed role: Head of Digital Onboarding",
+          priority: "amber",
+          issue: "12 of 100 started applications do not progress to document submission—the largest single-stage loss in the Month 12 funnel (66% overall completion vs. 67.5% plan).",
+          evidence: "Cohort flow: 100 started -> 88 documents submitted -> 78 identity verified -> 70 decision made -> 66 active accounts. Website instability and fragmented records are confirmed case problems; document burden and lack of save-and-resume are hypotheses to validate.",
+          accountable: "Head of Digital Onboarding (proposed role).",
+          decision: "Validate root causes of pre-document drop-off from funnel event telemetry and prioritize save-and-resume with clear missing-document prompts.",
+          gate: "Gate G3 — End of Q4"
+        },
+        {
+          id: "act_g3_ekyc_ob",
+          title: "Confirm CBE approval and DFI connection status",
+          meta: "Gate G3 Decision · Proposed role: Risk, Compliance & Digital Onboarding",
+          priority: "amber",
+          issue: "10 customers do not progress between document submission and identity verification, and median activation is 7.0 days against the 6.0-day plan (75.0% of expected improvement achieved — Watch).",
+          evidence: "CBE rules require formal approval before remote electronic identity verification via the DFI platform (Haweya); approval status is pending in Month 12.",
+          accountable: "Head of Risk & Compliance and Head of Digital Onboarding (proposed roles).",
+          decision: "Conduct Gate G3 go/no-go check: delay remote digital identity verification unless CBE approval and DFI connection are confirmed.",
+          gate: "Gate G3 — End of Q4"
+        },
+        {
+          id: "act_ob_assisted",
+          title: "Maintain save-and-resume and assisted onboarding",
+          meta: "Gate G3 Contingency · Proposed role: Head of Branch Operations",
+          priority: "neutral",
+          issue: "If CBE eKYC approval is unavailable at Gate G3, digital-only completion cannot proceed without stalling customer applications.",
+          evidence: "Target onboarding design enables applicants to save progress online and complete verification at a branch using shared application context.",
+          accountable: "Head of Branch Operations and Head of Digital Onboarding (proposed roles).",
+          decision: "Deploy save-and-resume and staff-assisted branch onboarding continuity at the end of Q4 regardless of external DFI approval timing.",
+          gate: "Gate G3 Contingency Rule"
+        },
+        {
+          id: "act_ob_monitor",
+          title: "Monitor activation time and digital adoption",
+          meta: "Outcome Tracking · Proposed role: Head of Digital Onboarding",
+          priority: "neutral",
+          issue: "Digital account adoption stands at 41% in Month 12 (no approved target), while 66 of the 70 customers reaching the decision stage progressed to an active account.",
+          evidence: "Activation time measures elapsed days from a complete, eligible application to an active digital account (physical card delivery excluded).",
+          accountable: "Head of Digital Onboarding and Data Governance Lead (proposed roles).",
+          decision: "Track post-decision activation latency across FLEXCUBE and CRM status events to reduce the 4-customer post-decision drop-off.",
+          gate: "Ongoing Monthly Governance"
+        }
+      ]
+    },
+    service: {
+      M6: [
+        {
+          id: "act_m6_svc_clocks",
+          title: "Enforce complaint reference and answer deadline controls",
+          meta: "Regulatory SLA · Proposed role: Head of Customer Complaints",
+          priority: "red",
+          issue: "At Month 6, complaint reference compliance is 94% and answer compliance is 91% against the 100% CBE standard (Critical status, <95%).",
+          evidence: "First-contact resolution is 63% against the 63.75% plan (80.0% of expected improvement achieved — Watch).",
+          accountable: "Head of Customer Complaints (proposed role, reporting to Compliance).",
+          decision: "Implement mandatory Dynamics 365 intake logging to start the 2-working-day reference clock and 15-business-day answer clock immediately.",
+          gate: "Horizon 1 Operational Control"
+        }
+      ],
+      M9: [
+        {
+          id: "act_m9_svc_ans",
+          title: "Accelerate complaint answer turnaround to meet 100% CBE standard",
+          meta: "Regulatory SLA · Proposed role: Head of Customer Complaints",
+          priority: "amber",
+          issue: "Complaint answer compliance is 94% (Critical, <95%) and reference compliance is 97% (Watch, 95–<100%) at Month 9.",
+          evidence: "First-contact resolution improved to 65.5% against the 65.625% plan (97.8% of expected improvement achieved — On track).",
+          accountable: "Head of Customer Complaints and Head of Contact Center (proposed roles).",
+          decision: "Enforce supervisor escalation at the internal 80% elapsed-time alert line and audit cross-team handoffs.",
+          gate: "End of Q3 Compliance Review"
+        }
+      ],
+      M12: [
+        {
+          id: "act_svc_deadlines",
+          title: "Prioritize complaints approaching applicable deadlines",
+          meta: "Regulatory Compliance · Proposed role: Head of Customer Complaints",
+          priority: "amber",
+          issue: "14 open complaints have reached the internal 80% deadline alert threshold; Month 12 cumulative compliance is 98% for reference numbers and 96% for answers (standard: 100%).",
+          evidence: "Weekly answer compliance improved from 93% (W1) to 98% (W12), while cumulative period compliance remains 4 percentage points below the 100% CBE standard.",
+          accountable: "Head of Customer Complaints (proposed role, reporting to Compliance).",
+          decision: "Enforce daily queue escalation for the 14 open cases at the internal 80% alert line across the 2-working-day reference and 15-business-day answer/objection clocks.",
+          gate: "Immediate Operational Control"
+        },
+        {
+          id: "act_svc_routing",
+          title: "Review complaint routing and resolution performance",
+          meta: "Process Efficiency · Proposed role: Head of Contact Center",
+          priority: "neutral",
+          issue: "First-contact resolution is 67% (93.3% of expected improvement achieved — On track), while controlled pilot testing of AI triage shows 91% routing accuracy.",
+          evidence: "Misrouting formal complaints as general inquiries risks missing the mandatory 2-working-day reference number deadline.",
+          accountable: "Head of Contact Center and Head of Customer Complaints (proposed roles).",
+          decision: "Audit cross-departmental handoffs in Dynamics 365 and route low-confidence classifications to human review.",
+          gate: "Horizon 1 Service Review"
+        },
+        {
+          id: "act_svc_sharedview",
+          title: "Increase adoption of the shared customer view",
+          meta: "Omnichannel Adoption · Proposed role: Head of Contact Center",
+          priority: "neutral",
+          issue: "72% of agents are recorded as using the shared customer view in Month 12, leaving 28% not yet recorded as adopting the unified view.",
+          evidence: "Fragmented context across channels is a confirmed case problem contributing to repeat customer contacts.",
+          accountable: "Head of Contact Center and Change Management Lead (proposed roles).",
+          decision: "Complete targeted coaching and workflow onboarding so remaining contact-center and branch agents adopt the shared customer view.",
+          gate: "Horizon 1 Adoption Milestone"
+        },
+        {
+          id: "act_svc_ai_g4",
+          title: "Evaluate AI assistant pilot readiness before G4",
+          meta: "Gate G4 Decision (End of Q6) · Proposed role: Head of Digital Channels",
+          priority: "neutral",
+          issue: "Controlled testing shows 100% human review and approval before sending AI-generated complaint replies, while the customer-facing AI assistant is not live.",
+          evidence: "Gate G4 at the end of Q6 requires meeting the agreed Arabic accuracy threshold and passing required red-team testing before customer-facing rollout.",
+          accountable: "Head of Digital Channels and Head of Risk & Compliance (proposed roles).",
+          decision: "Maintain mandatory staff review and approval for all AI-generated replies and evaluate pilot test evidence at Gate G4 (end of Q6).",
+          gate: "Gate G4 — End of Q6"
+        }
+      ]
+    }
+  };
+
+  // Application State
+  const state = {
+    journey: "overall",
+    period: "M12",
+    compare: "plan"
+  };
+
+  let lastTriggerEl = null;
+
+  // DOM References
+  const rootEl = document.getElementById("dashboardRoot");
+  const headerBadgeEl = document.getElementById("headerPeriodBadge");
+  const filterJourneyEl = document.getElementById("filterJourney");
+  const filterPeriodEl = document.getElementById("filterPeriod");
+  const filterCompareEl = document.getElementById("filterCompare");
+  const btnResetEl = document.getElementById("btnReset");
+  const btnMethodologyEl = document.getElementById("btnMethodology");
+  const tooltipEl = document.getElementById("chartTooltip");
+  const modalEl = document.getElementById("detailModal");
+  const modalKickerEl = document.getElementById("modalKicker");
+  const modalTitleEl = document.getElementById("modalTitle");
+  const modalBodyEl = document.getElementById("modalBody");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+  // Calculations
+  function computeKPIStatus(kpi, period) {
+    const actual = kpi.actual[period];
+    if (actual === null || actual === undefined) {
+      return {
+        actual: null,
+        plan: null,
+        progressPct: null,
+        statusKey: "neutral",
+        statusLabel: "Data unavailable"
+      };
+    }
+
+    if (kpi.type === "supporting_no_target") {
+      return {
+        actual: actual,
+        plan: null,
+        progressPct: null,
+        statusKey: "neutral",
+        statusLabel: "No approved target"
+      };
+    }
+
+    const planVal = kpi.plan[period];
+
+    if (kpi.type === "compliance") {
+      let statusKey = "red";
+      let statusLabel = "Critical";
+      if (actual >= 100) {
+        statusKey = "green";
+        statusLabel = "On track";
+      } else if (actual >= 95) {
+        statusKey = "amber";
+        statusLabel = "Watch";
+      }
+      return {
+        actual: actual,
+        plan: planVal,
+        progressPct: null,
+        statusKey: statusKey,
+        statusLabel: statusLabel
+      };
+    }
+
+    let progressPct = 0;
+    if (kpi.higherIsBetter) {
+      progressPct = ((actual - kpi.baseline) / (planVal - kpi.baseline)) * 100;
+    } else {
+      progressPct = ((kpi.baseline - actual) / (kpi.baseline - planVal)) * 100;
+    }
+
+    let statusKey = "red";
+    let statusLabel = "Critical";
+    if (progressPct >= 90) {
+      statusKey = "green";
+      statusLabel = "On track";
+    } else if (progressPct >= 60) {
+      statusKey = "amber";
+      statusLabel = "Watch";
+    }
+
+    return {
+      actual: actual,
+      plan: planVal,
+      progressPct: progressPct,
+      statusKey: statusKey,
+      statusLabel: statusLabel
+    };
+  }
+
+  function formatNumber(val, unit) {
+    if (val === null || val === undefined) return "Data unavailable";
+    if (unit === "days") {
+      return Number.isInteger(val) ? val.toFixed(1) : val.toString();
+    }
+    return Number.isInteger(val) ? val.toString() : val.toFixed(1).replace(/\.0$/, "");
+  }
+
+  function formatValueWithUnit(val, unit) {
+    if (val === null || val === undefined) return "Data unavailable";
+    const numStr = formatNumber(val, unit);
+    if (unit === "%") return numStr + "%";
+    if (unit === "days") return numStr + " days";
+    if (unit === "index") return numStr + " index pts";
+    return numStr;
+  }
+
+  function computeVariance(kpi, period, compareMode) {
+    const actual = kpi.actual[period];
+    if (actual === null || actual === undefined) {
+      return { text: "Data unavailable", tone: "" };
+    }
+
+    if (kpi.type === "supporting_no_target") {
+      return { text: "No approved target", tone: "" };
+    }
+
+    let refVal = null;
+    let refLabel = "";
+    if (compareMode === "baseline") {
+      if (kpi.baseline === null || kpi.baseline === undefined) {
+        return { text: "Baseline unavailable", tone: "" };
+      }
+      refVal = kpi.baseline;
+      refLabel = "vs Baseline";
+    } else if (compareMode === "target") {
+      if (kpi.target24 === null || kpi.target24 === undefined) {
+        return { text: "No approved target", tone: "" };
+      }
+      refVal = kpi.target24;
+      refLabel = kpi.type === "compliance" ? "vs Standard" : "vs M24 Target";
+    } else {
+      refVal = kpi.plan[period];
+      refLabel = kpi.type === "compliance" ? "vs Standard" : "vs Plan";
+    }
+
+    const diff = +(actual - refVal).toFixed(2);
+    const sign = diff > 0 ? "+" : "";
+    let unitStr = "";
+    if (kpi.unit === "%") unitStr = " pp";
+    else if (kpi.unit === "days") unitStr = " d";
+    else if (kpi.unit === "index") unitStr = " pts";
+
+    const formattedDiff = Number.isInteger(diff) ? diff.toString() : diff.toFixed(1).replace(/\.0$/, "");
+
+    let favorable = false;
+    if (diff === 0) {
+      favorable = true;
+    } else if (kpi.higherIsBetter) {
+      favorable = diff > 0;
+    } else {
+      favorable = diff < 0;
+    }
+
+    let tone = favorable ? "pos" : "neg";
+    if (kpi.type === "compliance" && diff < 0 && actual < 95) {
+      tone = "crit";
+    }
+
+    return {
+      text: sign + formattedDiff + unitStr + " " + refLabel,
+      tone: tone
+    };
+  }
+
+  function getFilteredSeries(kpi, upToPeriod) {
+    const maxIdx = PERIOD_ORDER.indexOf(upToPeriod);
+    return PERIOD_ORDER.slice(0, maxIdx + 1).map(p => ({
+      period: p,
+      month: PERIOD_MONTHS[p],
+      label: PERIOD_SHORT[p],
+      actual: kpi.actual[p],
+      plan: p === "Baseline" ? kpi.baseline : kpi.plan[p]
+    }));
+  }
+
+  function statusToHex(statusKey) {
+    if (statusKey === "green") return "#198754";
+    if (statusKey === "amber") return "#B7791F";
+    if (statusKey === "red") return "#C0392B";
+    return "#117785";
+  }
+
+  // Proportional Time-Scaled Sparkline (Baseline=0, M6=6, M9=9, M12=12)
+  function buildSparklineSVG(kpi, period, colorHex) {
+    const series = getFilteredSeries(kpi, period).filter(d => d.actual !== null && d.actual !== undefined);
+    if (series.length < 2) {
+      return "";
+    }
+    const vals = series.map(d => d.actual);
+    const minV = Math.min(...vals);
+    const maxV = Math.max(...vals);
+    const span = maxV - minV || 1;
+    const minM = series[0].month;
+    const maxM = series[series.length - 1].month;
+    const monthSpan = maxM - minM || 1;
+    const w = 84, h = 24, padX = 5, padY = 4;
+
+    const pts = series.map(d => {
+      const x = padX + ((d.month - minM) / monthSpan) * (w - 2 * padX);
+      const y = h - padY - ((d.actual - minV) / span) * (h - 2 * padY);
+      return { x, y };
+    });
+
+    const polyPoints = pts.map(p => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
+    const last = pts[pts.length - 1];
+
+    return `
+      <svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">
+        <polyline fill="none" stroke="${colorHex}" stroke-width="1.8" points="${polyPoints}" />
+        <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="2.8" fill="${colorHex}" />
+      </svg>
+    `;
+  }
+
+  // KPI Card Renderer
+  function renderKPICard(kpiKey) {
+    const kpi = KPI_DATA[kpiKey];
+    const st = computeKPIStatus(kpi, state.period);
+    const variance = computeVariance(kpi, state.period, state.compare);
+    const colorHex = statusToHex(st.statusKey);
+
+    const hasActual = st.actual !== null && st.actual !== undefined;
+    const valFormatted = hasActual ? formatNumber(st.actual, kpi.unit) : "Data unavailable";
+    const unitDisplay = hasActual ? (kpi.unit === "%" ? "%" : " " + kpi.unit) : "";
+
+    let metaHTML = "";
+    if (kpi.baseline !== null) {
+      metaHTML += `<span>Base: <strong>${formatNumber(kpi.baseline, kpi.unit)}${kpi.unit === "%" ? "%" : ""}</strong></span>`;
+    } else {
+      metaHTML += `<span>Base: <strong>Unavailable</strong></span>`;
+    }
+    if (st.plan !== null) {
+      metaHTML += `<span>${kpi.type === "compliance" ? "Standard" : "Plan"}: <strong>${formatNumber(st.plan, kpi.unit)}${kpi.unit === "%" ? "%" : ""}</strong></span>`;
+    }
+    if (kpi.target24 !== null && kpi.type !== "compliance") {
+      metaHTML += `<span>M24 Target: <strong>${formatNumber(kpi.target24, kpi.unit)}${kpi.unit === "%" ? "%" : ""}</strong></span>`;
+    }
+    if (st.progressPct !== null) {
+      const progFmt = st.progressPct.toFixed(1).replace(/\.0$/, "");
+      metaHTML += `<span>Progress: <strong>${progFmt}%</strong></span>`;
+    }
+
+    const footNote = (kpi.periodFootNote && kpi.periodFootNote[state.period]) || "";
+    const sparkSVG = buildSparklineSVG(kpi, state.period, colorHex);
+
+    return `
+      <button type="button" class="kpi-card status-${st.statusKey}" data-kpi-id="${kpi.id}" aria-label="Open details for ${kpi.title}">
+        <div>
+          <div class="kpi-top">
+            <span class="kpi-title">${kpi.title}</span>
+            <span class="status-pill ${st.statusKey}">${st.statusLabel}</span>
+          </div>
+          <div class="kpi-main-row">
+            <div class="kpi-value" style="${!hasActual ? 'font-size:17px; color:var(--text-muted);' : ''}">${valFormatted}<span class="unit">${unitDisplay}</span></div>
+            <div class="kpi-variance ${variance.tone}">${variance.text}</div>
+          </div>
+          <div class="kpi-meta">${metaHTML}</div>
+        </div>
+        <div class="kpi-bottom">
+          <span class="kpi-foot-note">${footNote}</span>
+          ${sparkSVG ? `<div class="sparkline-box">${sparkSVG}</div>` : ""}
+        </div>
+      </button>
+    `;
+  }
+
+  // Combined Complaint Card (Overall View)
+  function renderCombinedComplaintCard() {
+    const refKpi = KPI_DATA.complaint_ref;
+    const ansKpi = KPI_DATA.complaint_answer;
+    const refSt = computeKPIStatus(refKpi, state.period);
+    const ansSt = computeKPIStatus(ansKpi, state.period);
+
+    const rank = { red: 3, amber: 2, green: 1, neutral: 0 };
+    const worstKey = rank[refSt.statusKey] >= rank[ansSt.statusKey] ? refSt.statusKey : ansSt.statusKey;
+    const worstLabel = worstKey === "green" ? "On track" : worstKey === "amber" ? "Watch" : "Critical";
+
+    const refVar = computeVariance(refKpi, state.period, state.compare);
+    const ansVar = computeVariance(ansKpi, state.period, state.compare);
+    const openCases = OPEN_CASES_80_ALERT[state.period];
+    const openLabel = openCases !== null ? `${openCases} cases at 80% alert line` : "Open alert count: Data unavailable";
+    const sparkSVG = buildSparklineSVG(ansKpi, state.period, statusToHex(worstKey));
+
+    return `
+      <button type="button" class="kpi-card status-${worstKey}" data-kpi-id="complaint_combined" aria-label="Open details for Complaint Deadline Compliance">
+        <div>
+          <div class="kpi-top">
+            <span class="kpi-title">Complaint Deadline Compliance</span>
+            <span class="status-pill ${worstKey}">${worstLabel}</span>
+          </div>
+          <div class="kpi-main-row">
+            <div class="kpi-value compact-dual">${refSt.actual}% <span class="unit">ref</span> · ${ansSt.actual}% <span class="unit">ans</span></div>
+            <div class="kpi-variance ${ansVar.tone}">${ansVar.text}</div>
+          </div>
+          <div class="kpi-meta">
+            <span>Base: <strong>Unavailable</strong></span>
+            <span>Standard: <strong>100%</strong></span>
+            <span>Ref: <strong>${refVar.text}</strong></span>
+          </div>
+        </div>
+        <div class="kpi-bottom">
+          <span class="kpi-foot-note">${openLabel}</span>
+          ${sparkSVG ? `<div class="sparkline-box">${sparkSVG}</div>` : ""}
+        </div>
+      </button>
+    `;
+  }
+
+  // Progress Against Plan Horizontal Bullet Chart (Zero-based, 0-120%)
+  function renderProgressBulletChart() {
+    const items = [
+      KPI_DATA.onboarding_completion,
+      KPI_DATA.time_to_active,
+      KPI_DATA.fcr,
+      KPI_DATA.cost_to_serve
+    ];
+
+    const rows = items.map(kpi => {
+      const st = computeKPIStatus(kpi, state.period);
+      const pct = Math.max(0, Math.min(120, st.progressPct));
+      return {
+        id: kpi.id,
+        label: kpi.title,
+        pct: st.progressPct,
+        barPct: pct,
+        color: statusToHex(st.statusKey),
+        actualText: formatValueWithUnit(st.actual, kpi.unit),
+        planText: formatValueWithUnit(st.plan, kpi.unit)
+      };
+    });
+
+    const w = 620, h = 212;
+    const leftPad = 185, rightPad = 68, topPad = 24, bottomPad = 26;
+    const chartW = w - leftPad - rightPad;
+    const chartH = h - topPad - bottomPad;
+    const maxScale = 120;
+    const rowStep = chartH / rows.length;
+    const barH = 22;
+
+    const xScale = v => leftPad + (v / maxScale) * chartW;
+    const ticks = [0, 30, 60, 90, 100, 120];
+
+    const gridSVG = ticks.map(t => {
+      const x = xScale(t);
+      const isPlan = t === 100;
+      return `
+        <line x1="${x}" y1="${topPad - 4}" x2="${x}" y2="${topPad + chartH}"
+              stroke="${isPlan ? '#11283B' : '#E4EAEE'}"
+              stroke-width="${isPlan ? '2' : '1'}"
+              ${isPlan ? 'stroke-dasharray="4,2"' : ''} />
+        <text x="${x}" y="${topPad + chartH + 16}" text-anchor="middle"
+              font-size="10.5" font-weight="${isPlan ? '700' : '400'}"
+              fill="${isPlan ? '#11283B' : '#647483'}">${t}%</text>
+      `;
+    }).join("");
+
+    const barsSVG = rows.map((r, idx) => {
+      const yCenter = topPad + idx * rowStep + rowStep / 2;
+      const yBar = yCenter - barH / 2;
+      const barW = (r.barPct / maxScale) * chartW;
+      const pctFormatted = r.pct.toFixed(1).replace(/\.0$/, "") + "%";
+
+      return `
+        <g class="interactive-bar" tabindex="0" role="button" data-kpi-id="${r.id}"
+           aria-label="${r.label}: ${pctFormatted} of expected improvement achieved"
+           data-tip-title="${r.label}"
+           data-tip-body="${pctFormatted} of expected improvement achieved (${r.actualText} actual vs ${r.planText} planned)."
+           style="cursor:pointer;">
+          <text x="${leftPad - 10}" y="${yCenter + 4}" text-anchor="end" font-size="11.5" font-weight="600" fill="#14222E">${r.label}</text>
+          <rect x="${leftPad}" y="${yBar}" width="${chartW}" height="${barH}" fill="#F1F5F7" rx="2" />
+          <rect x="${leftPad}" y="${yBar}" width="${Math.max(2, barW)}" height="${barH}" fill="${r.color}" rx="2" />
+          <text x="${leftPad + barW + 8}" y="${yCenter + 4}" font-size="11.5" font-weight="700" fill="${r.color}">${pctFormatted}</text>
+        </g>
+      `;
+    }).join("");
+
+    return `
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Progress Against Plan</h3>
+          <span class="panel-tag">100% = Expected Improvement</span>
+        </div>
+        <div class="chart-container">
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="auto" role="img" aria-label="Horizontal bullet chart showing percentage of expected improvement achieved against period plan">
+            ${gridSVG}
+            <text x="${xScale(100)}" y="${topPad - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="#11283B">Plan (100%)</text>
+            ${barsSVG}
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
+  // Zero-Based Complaint Compliance Horizontal Bullet Chart (0% to 100%)
+  function renderComplaintBulletPanel() {
+    const refSt = computeKPIStatus(KPI_DATA.complaint_ref, state.period);
+    const ansSt = computeKPIStatus(KPI_DATA.complaint_answer, state.period);
+
+    const rows = [
+      {
+        id: "complaint_ref",
+        label: "Reference on time",
+        sub: "<= 2 working days",
+        val: refSt.actual,
+        color: statusToHex(refSt.statusKey)
+      },
+      {
+        id: "complaint_answer",
+        label: "Answer on time",
+        sub: "<= 15 business days",
+        val: ansSt.actual,
+        color: statusToHex(ansSt.statusKey)
+      }
+    ];
+
+    const w = 460, h = 132;
+    const leftPad = 132, rightPad = 52, topPad = 20, bottomPad = 22;
+    const chartW = w - leftPad - rightPad;
+    const chartH = h - topPad - bottomPad;
+    const xScale = v => leftPad + (v / 100) * chartW;
+    const rowStep = chartH / rows.length;
+    const barH = 20;
+
+    const ticks = [0, 25, 50, 75, 100];
+    const gridSVG = ticks.map(t => {
+      const x = xScale(t);
+      const isStd = t === 100;
+      return `
+        <line x1="${x}" y1="${topPad - 3}" x2="${x}" y2="${topPad + chartH}"
+              stroke="${isStd ? '#11283B' : '#E4EAEE'}" stroke-width="${isStd ? '2' : '1'}" />
+        <text x="${x}" y="${topPad + chartH + 14}" text-anchor="middle" font-size="10"
+              font-weight="${isStd ? '700' : '400'}" fill="${isStd ? '#11283B' : '#647483'}">${t}%</text>
+      `;
+    }).join("");
+
+    const barsSVG = rows.map((r, idx) => {
+      const yCenter = topPad + idx * rowStep + rowStep / 2;
+      const yBar = yCenter - barH / 2;
+      const barW = (r.val / 100) * chartW;
+      return `
+        <g class="interactive-bar" tabindex="0" role="button" data-kpi-id="${r.id}"
+           aria-label="${r.label}: ${r.val}% against 100% regulatory standard"
+           data-tip-title="${r.label}"
+           data-tip-body="Actual: ${r.val}% vs 100% CBE standard (${r.sub})."
+           style="cursor:pointer;">
+          <text x="${leftPad - 9}" y="${yCenter - 1}" text-anchor="end" font-size="11.5" font-weight="600" fill="#14222E">${r.label}</text>
+          <text x="${leftPad - 9}" y="${yCenter + 11}" text-anchor="end" font-size="9.5" fill="#7B8A97">${r.sub}</text>
+          <rect x="${leftPad}" y="${yBar}" width="${chartW}" height="${barH}" fill="#F1F5F7" rx="2" />
+          <rect x="${leftPad}" y="${yBar}" width="${Math.max(2, barW)}" height="${barH}" fill="${r.color}" rx="2" />
+          <text x="${leftPad + barW + 6}" y="${yCenter + 4}" font-size="11.5" font-weight="700" fill="${r.color}">${r.val}%</text>
+        </g>
+      `;
+    }).join("");
+
+    const openCases = OPEN_CASES_80_ALERT[state.period];
+    const openCountText = openCases !== null ? `${openCases} open cases` : "Data unavailable";
+
+    return `
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Complaint Deadline Compliance</h3>
+          <span class="panel-tag">Regulatory Standard: 100%</span>
+        </div>
+        <div class="chart-container">
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="auto" role="img" aria-label="Zero-based complaint compliance bullet chart from 0% to 100%">
+            ${gridSVG}
+            <text x="${xScale(100)}" y="${topPad - 7}" text-anchor="end" font-size="9.5" font-weight="700" fill="#11283B">100% Standard</text>
+            ${barsSVG}
+          </svg>
+        </div>
+        <div class="alert-strip">
+          <div>
+            <div class="alert-strip-main">Approaching deadline (80% alert line): ${openCountText}</div>
+            <div class="alert-strip-sub">Internal MBE early-warning control</div>
+          </div>
+          <button type="button" class="btn-inline" id="btnComplaintClocks">Three clocks</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Zero-Based Onboarding Funnel (0 to 100)
+  function renderOnboardingFunnelPanel() {
+    if (state.period !== "M12") {
+      return `
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Onboarding Funnel</h3>
+          </div>
+          <div class="unavailable-box">
+            <strong>Data unavailable</strong>
+            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">
+              Stage-by-stage cohort conversion data is only available for Month 12 (End of Q4).
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const w = 600, h = 282;
+    const leftPad = 148, rightPad = 78, topPad = 14, bottomPad = 26;
+    const chartW = w - leftPad - rightPad;
+    const chartH = h - topPad - bottomPad;
+    const rowStep = chartH / FUNNEL_M12.length;
+    const barH = 29;
+    const xScale = v => leftPad + (v / 100) * chartW;
+
+    const ticks = [0, 20, 40, 60, 80, 100];
+    const gridSVG = ticks.map(t => {
+      const x = xScale(t);
+      return `
+        <line x1="${x}" y1="${topPad}" x2="${x}" y2="${topPad + chartH}" stroke="#E6ECF0" stroke-width="1" />
+        <text x="${x}" y="${topPad + chartH + 16}" text-anchor="middle" font-size="10.5" fill="#647483">${t}</text>
+      `;
+    }).join("");
+
+    const barsSVG = FUNNEL_M12.map((st, idx) => {
+      const yCenter = topPad + idx * rowStep + rowStep / 2;
+      const yBar = yCenter - barH / 2;
+      const barW = (st.count / 100) * chartW;
+      const fill = st.isLargestLoss ? "#B7791F" : "#117785";
+      const stageConv = idx === 0 ? "100%" : ((st.count / st.prevCount) * 100).toFixed(1).replace(/\.0$/, "") + "%";
+      const lossTag = idx === 0 ? "" : `-${st.loss}`;
+
+      return `
+        <g class="funnel-stage-bar" tabindex="0" role="button" data-stage-idx="${idx}"
+           aria-label="${st.stage}: ${st.count} of 100 started${idx > 0 ? ', loss of ' + st.loss + ' from previous stage' : ''}"
+           data-tip-title="${st.stage}"
+           data-tip-body="Reaching stage: ${st.count} · Stage loss: ${idx === 0 ? 0 : st.loss} · Cumulative: ${st.count}% · Stage-to-stage: ${stageConv}"
+           style="cursor:pointer;">
+          <text x="${leftPad - 10}" y="${yCenter + 4}" text-anchor="end" font-size="12" font-weight="600" fill="#14222E">${st.stage}</text>
+          <rect x="${leftPad}" y="${yBar}" width="${chartW}" height="${barH}" fill="#F2F6F8" rx="2" />
+          <rect x="${leftPad}" y="${yBar}" width="${barW}" height="${barH}" fill="${fill}" rx="2" />
+          <text x="${leftPad + barW + 8}" y="${yCenter + 4}" font-size="12" font-weight="700" fill="${st.isLargestLoss ? '#B7791F' : '#11283B'}">${st.count}</text>
+          ${idx > 0 ? `<text x="${leftPad + barW + 34}" y="${yCenter + 4}" font-size="11" font-weight="600" fill="${st.isLargestLoss ? '#B7791F' : '#7B8A97'}">(${lossTag})</text>` : ''}
+        </g>
+      `;
+    }).join("");
+
+    return `
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Onboarding Funnel</h3>
+          <span class="panel-tag">Per 100 Applications Started</span>
+        </div>
+        <div class="chart-container">
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="auto" role="img" aria-label="Zero-based horizontal onboarding conversion funnel chart">
+            ${gridSVG}
+            ${barsSVG}
+          </svg>
+        </div>
+        <div class="chart-highlight-banner">
+          Largest stage loss: 12 customers before document submission
+        </div>
+      </div>
+    `;
+  }
+
+  // Continuous Numerical Month Scale Line Chart (0, 6, 9, 12)
+  function renderHistoricalLineChart(kpiKey, heightPx) {
+    const kpi = KPI_DATA[kpiKey];
+    const series = getFilteredSeries(kpi, state.period);
+    const w = 540, h = heightPx || 168;
+    const leftPad = 48, rightPad = 66, topPad = 20, bottomPad = 28;
+    const chartW = w - leftPad - rightPad;
+    const chartH = h - topPad - bottomPad;
+
+    let minY = 55, maxY = 80;
+    let yTicks = [55, 60, 65, 70, 75, 80];
+    if (kpiKey === "time_to_active") {
+      minY = 0; maxY = 12;
+      yTicks = [0, 2, 4, 6, 8, 10, 12];
+    }
+
+    // Continuous numerical month scale: 0 to 12
+    const xScale = monthNum => leftPad + (monthNum / 12) * chartW;
+    const yScale = v => topPad + chartH - ((v - minY) / (maxY - minY)) * chartH;
+
+    const gridSVG = yTicks.map(t => {
+      const y = yScale(t);
+      return `
+        <line x1="${leftPad}" y1="${y}" x2="${leftPad + chartW}" y2="${y}" stroke="#E8EEF2" stroke-width="1" />
+        <text x="${leftPad - 7}" y="${y + 3.5}" text-anchor="end" font-size="10" fill="#647483">${t}${kpi.unit === "%" ? "%" : "d"}</text>
+      `;
+    }).join("");
+
+    // Continuous X-axis ticks at 0, 6, 9, 12
+    const monthTicks = [
+      { m: 0, label: "Month 0" },
+      { m: 6, label: "Month 6" },
+      { m: 9, label: "Month 9" },
+      { m: 12, label: "Month 12" }
+    ];
+    const currentMonth = PERIOD_MONTHS[state.period];
+
+    const xLabelsSVG = monthTicks.map(mt => {
+      const x = xScale(mt.m);
+      const isFuture = mt.m > currentMonth;
+      return `
+        <line x1="${x}" y1="${topPad + chartH}" x2="${x}" y2="${topPad + chartH + 4}" stroke="#C5D0D8" stroke-width="1" />
+        <text x="${x}" y="${topPad + chartH + 17}" text-anchor="middle" font-size="10"
+              font-weight="${mt.m === currentMonth ? '700' : '400'}"
+              fill="${isFuture ? '#9AA6B2' : '#14222E'}">${mt.label}</text>
+      `;
+    }).join("");
+
+    // Reference line driven by Compare To selector
+    let refLineVal = kpi.target24;
+    let refShort = "M24: " + kpi.target24 + (kpi.unit === "%" ? "%" : "d");
+    let refColor = "#198754";
+    if (state.compare === "baseline") {
+      refLineVal = kpi.baseline;
+      refShort = "Base: " + kpi.baseline + (kpi.unit === "%" ? "%" : "d");
+      refColor = "#536473";
+    } else if (state.compare === "plan") {
+      refLineVal = kpi.plan[state.period];
+      refShort = "Plan: " + formatNumber(refLineVal, kpi.unit) + (kpi.unit === "%" ? "%" : "d");
+      refColor = "#11283B";
+    }
+
+    const yRef = yScale(refLineVal);
+    const refSVG = `
+      <line x1="${leftPad}" y1="${yRef}" x2="${leftPad + chartW}" y2="${yRef}" stroke="${refColor}" stroke-width="1.2" stroke-dasharray="3,3" />
+      <text x="${leftPad + chartW + 5}" y="${yRef + 3.5}" font-size="9.5" font-weight="600" fill="${refColor}">${refShort}</text>
+    `;
+
+    // Plan trajectory (emphasized when Compare To === 'plan')
+    const isPlanEmphasized = state.compare === "plan";
+    const planPts = series.map(d => `${xScale(d.month)},${yScale(d.plan)}`).join(" ");
+    const planLineSVG = `<polyline fill="none" stroke="${isPlanEmphasized ? '#536473' : '#9AA6B2'}" stroke-width="${isPlanEmphasized ? '2' : '1.4'}" stroke-dasharray="4,3" points="${planPts}" />`;
+
+    // Actual performance (solid teal line)
+    const actualPts = series.map(d => `${xScale(d.month)},${yScale(d.actual)}`).join(" ");
+    const actualLineSVG = `<polyline fill="none" stroke="#117785" stroke-width="2.5" points="${actualPts}" />`;
+
+    const dotsSVG = series.map(d => {
+      const cx = xScale(d.month);
+      const cy = yScale(d.actual);
+      const valStr = formatNumber(d.actual, kpi.unit) + (kpi.unit === "%" ? "%" : " d");
+      const planStr = formatNumber(d.plan, kpi.unit) + (kpi.unit === "%" ? "%" : " d");
+      const labelY = kpi.higherIsBetter ? cy - 8 : cy + 14;
+      return `
+        <g class="line-point" tabindex="0" role="img"
+           aria-label="${kpi.title} at Month ${d.month}: ${valStr} actual, ${planStr} plan"
+           data-tip-title="${kpi.title} — Month ${d.month}"
+           data-tip-body="Actual: ${valStr} · Planned: ${planStr} · M24 Target: ${kpi.target24}${kpi.unit === "%" ? "%" : " d"}">
+          <circle cx="${cx}" cy="${cy}" r="4.2" fill="#117785" stroke="#FFFFFF" stroke-width="1.5" />
+          <text x="${cx}" y="${labelY}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#11283B">${valStr}</text>
+        </g>
+      `;
+    }).join("");
+
+    return `
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">${kpi.title}</h3>
+          <span class="panel-tag">Solid Teal: Actual · Dashed: Plan</span>
+        </div>
+        <div class="chart-container">
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="auto" role="img" aria-label="${kpi.title} historical line chart on continuous month scale 0 to 12">
+            ${gridSVG}
+            ${refSVG}
+            ${planLineSVG}
+            ${actualLineSVG}
+            ${dotsSVG}
+            ${xLabelsSVG}
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
+  // Weekly Complaint Answer Compliance Line Chart (Month 12 only; 90-100% vertical axis)
+  function renderWeeklyComplianceChart() {
+    if (state.period !== "M12") {
+      const histPeriods = ["M6", "M9"].slice(0, ["M6", "M9"].indexOf(state.period) + 1);
+      const rowsHTML = histPeriods.map(p => {
+        const refV = KPI_DATA.complaint_ref.actual[p];
+        const ansV = KPI_DATA.complaint_answer.actual[p];
+        return `
+          <tr>
+            <td><strong>${PERIOD_LABELS[p]}</strong></td>
+            <td>${refV}% (Standard: 100%)</td>
+            <td>${ansV}% (Standard: 100%)</td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Complaint Answer Compliance</h3>
+            <span class="panel-tag">Cumulative Period Compliance</span>
+          </div>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px;">
+            Weekly compliance series is unavailable for ${PERIOD_LABELS[state.period]}. Cumulative period compliance:
+          </p>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Reference Compliance</th>
+                <th>Answer Compliance</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHTML}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    const w = 540, h = 230;
+    const leftPad = 46, rightPad = 24, topPad = 22, bottomPad = 30;
+    const chartW = w - leftPad - rightPad;
+    const chartH = h - topPad - bottomPad;
+    const minY = 90, maxY = 100;
+
+    const xScale = idx => leftPad + (idx / (WEEKLY_COMPLIANCE_M12.length - 1)) * chartW;
+    const yScale = v => topPad + chartH - ((v - minY) / (maxY - minY)) * chartH;
+
+    const yTicks = [90, 92, 94, 96, 98, 100];
+    const gridSVG = yTicks.map(t => {
+      const y = yScale(t);
+      const is100 = t === 100;
+      return `
+        <line x1="${leftPad}" y1="${y}" x2="${leftPad + chartW}" y2="${y}"
+              stroke="${is100 ? '#198754' : '#E8EEF2'}"
+              stroke-width="${is100 ? '1.8' : '1'}"
+              ${is100 ? 'stroke-dasharray="4,2"' : ''} />
+        <text x="${leftPad - 7}" y="${y + 3.5}" text-anchor="end" font-size="10"
+              font-weight="${is100 ? '700' : '400'}" fill="${is100 ? '#198754' : '#647483'}">${t}%</text>
+      `;
+    }).join("");
+
+    const linePts = WEEKLY_COMPLIANCE_M12.map((d, idx) => `${xScale(idx)},${yScale(d.value)}`).join(" ");
+    const lineSVG = `<polyline fill="none" stroke="#117785" stroke-width="2.4" points="${linePts}" />`;
+
+    const dotsSVG = WEEKLY_COMPLIANCE_M12.map((d, idx) => {
+      const cx = xScale(idx);
+      const cy = yScale(d.value);
+      const ptColor = d.value < 95 ? "#C0392B" : "#B7791F";
+      return `
+        <g class="week-point" tabindex="0" role="img"
+           aria-label="${d.week} weekly answer compliance: ${d.value}%"
+           data-tip-title="Weekly Answer Compliance — ${d.week}"
+           data-tip-body="Weekly rate: ${d.value}% (CBE regulatory standard: 100%). Cumulative Month 12 period rate is 96%.">
+          <circle cx="${cx}" cy="${cy}" r="3.8" fill="${ptColor}" stroke="#FFFFFF" stroke-width="1.3" />
+          <text x="${cx}" y="${cy - 7}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#14222E">${d.value}%</text>
+          <text x="${cx}" y="${topPad + chartH + 16}" text-anchor="middle" font-size="10" fill="#647483">${d.week}</text>
+        </g>
+      `;
+    }).join("");
+
+    return `
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Complaint Answer Compliance (Weekly)</h3>
+          <span class="panel-tag">Cumulative Period Rate: 96%</span>
+        </div>
+        <div class="chart-container">
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="auto" role="img" aria-label="12-week complaint answer compliance line chart on 90 to 100 percent scale">
+            ${gridSVG}
+            <text x="${leftPad + chartW}" y="${yScale(100) - 6}" text-anchor="end" font-size="10" font-weight="700" fill="#198754">100% Regulatory Standard</text>
+            ${lineSVG}
+            ${dotsSVG}
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
+  // Supporting Indicators Renderers
+  function renderSupportingMetricRows(list) {
+    const isM12 = state.period === "M12";
+    return list.map(item => `
+      <div class="metric-row">
+        <div class="metric-label">
+          ${item.label}
+          <span class="metric-sublabel">${item.sub}</span>
+        </div>
+        <div class="metric-val ${isM12 ? (item.tone || "") : "muted"}">
+          ${isM12 ? item.value : "Data unavailable"}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderOverallSupportingPanel() {
+    return `
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Supporting Indicators</h3>
+          <span class="panel-tag">Illustrative Operational Indicators</span>
+        </div>
+        <div class="support-groups-3">
+          <div class="support-col">
+            <div class="support-col-title">AI and Oversight</div>
+            ${renderSupportingMetricRows(SUPPORTING_M12.ai)}
+          </div>
+          <div class="support-col">
+            <div class="support-col-title">Cloud and Service</div>
+            ${renderSupportingMetricRows(SUPPORTING_M12.cloud)}
+          </div>
+          <div class="support-col">
+            <div class="support-col-title">Business Value and Adoption</div>
+            ${renderSupportingMetricRows(SUPPORTING_M12.value)}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderOnboardingSupportingPanel() {
+    const items = [
+      { label: "Website availability", sub: "AWS monitoring", value: "99.9%", tone: "green" },
+      { label: "Campaign peaks handled", sub: "Elastic front end", value: "3 / 3", tone: "green" },
+      { label: "Records stored outside Egypt", sub: "Local-control boundary", value: "0", tone: "green" },
+      { label: "eKYC approval", sub: "CBE DFI (Haweya) readiness", value: "Pending", tone: "amber" }
+    ];
+
+    return `
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Supporting Indicators</h3>
+          <span class="panel-tag">Onboarding &amp; Platform</span>
+        </div>
+        <div>
+          ${renderSupportingMetricRows(items)}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderServiceSupportingPanel() {
+    const items = [
+      { label: "Staff approval of AI-generated replies", sub: "Illustrative controlled-testing indicator", value: "100%", tone: "green" },
+      { label: "AI routing accuracy", sub: "Illustrative controlled-testing indicator", value: "91%", tone: "" },
+      { label: "Agents using shared customer view", sub: "Omnichannel service adoption", value: "72%", tone: "" },
+      { label: "Customer AI assistant", sub: "Gated at G4 (end of Q6)", value: "Not live", tone: "muted" }
+    ];
+
+    return `
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Supporting Indicators</h3>
+          <span class="panel-tag">AI &amp; Service Adoption</span>
+        </div>
+        <div>
+          ${renderSupportingMetricRows(items)}
+        </div>
+      </div>
+    `;
+  }
+
+  // Management Actions Renderer
+  function renderActionsPanel(journeyKey, panelTitle) {
+    const journeyActions = EXECUTIVE_ACTIONS[journeyKey] || {};
+    const list = journeyActions[state.period] || [];
+    const buttonsHTML = list.map(act => `
+      <button type="button" class="action-btn priority-${act.priority}" data-action-id="${act.id}">
+        <div>
+          <div class="action-text">${act.title}</div>
+          <div class="action-meta">${act.meta}</div>
+        </div>
+        <span class="action-chevron" aria-hidden="true">&rsaquo;</span>
+      </button>
+    `).join("");
+
+    return `
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">${panelTitle}</h3>
+        </div>
+        <div class="action-list">
+          ${buttonsHTML}
+        </div>
+      </div>
+    `;
+  }
+
+  // View Builders
+  function buildOverallView() {
+    return `
+      <div class="view-bar">
+        <div class="active-view-title">Overall Transformation</div>
+      </div>
+
+      <section class="kpi-grid-5" aria-label="Strategic Outcome Scorecard">
+        ${renderKPICard("onboarding_completion")}
+        ${renderKPICard("time_to_active")}
+        ${renderKPICard("fcr")}
+        ${renderCombinedComplaintCard()}
+        ${renderKPICard("cost_to_serve")}
+      </section>
+
+      <section class="mid-grid-overall" aria-label="Progress Against Plan and Complaint Compliance">
+        ${renderProgressBulletChart()}
+        ${renderComplaintBulletPanel()}
+      </section>
+
+      <section class="bottom-grid" aria-label="Supporting Indicators and Executive Actions">
+        ${renderOverallSupportingPanel()}
+        ${renderActionsPanel("overall", "Executive Actions")}
+      </section>
+    `;
+  }
+
+  function buildOnboardingView() {
+    return `
+      <div class="view-bar">
+        <div class="active-view-title">Digital Onboarding &amp; Activation</div>
+      </div>
+
+      <section class="kpi-grid-3" aria-label="Onboarding Scorecard">
+        ${renderKPICard("onboarding_completion")}
+        ${renderKPICard("time_to_active")}
+        ${renderKPICard("digital_adoption")}
+      </section>
+
+      <section class="mid-grid-onboarding" aria-label="Onboarding Funnel and Historical Trends">
+        ${renderOnboardingFunnelPanel()}
+        <div class="stacked-charts">
+          ${renderHistoricalLineChart("onboarding_completion", 158)}
+          ${renderHistoricalLineChart("time_to_active", 158)}
+        </div>
+      </section>
+
+      <section class="bottom-grid" aria-label="Onboarding Supporting Indicators and Management Actions">
+        ${renderOnboardingSupportingPanel()}
+        ${renderActionsPanel("onboarding", "Management Actions")}
+      </section>
+    `;
+  }
+
+  function buildServiceView() {
+    const openCases = OPEN_CASES_80_ALERT[state.period];
+    const openValStr = openCases !== null ? `${openCases}` : "Data unavailable";
+
+    const openCaseCardHTML = `
+      <button type="button" class="kpi-card status-${openCases !== null ? 'amber' : 'neutral'}" data-kpi-id="open_cases_80" aria-label="Open complaint clocks explanation for Open Cases Approaching Deadlines">
+        <div>
+          <div class="kpi-top">
+            <span class="kpi-title">Open Cases Approaching Deadlines</span>
+            <span class="status-pill ${openCases !== null ? 'amber' : 'neutral'}">${openCases !== null ? 'Operational Warning' : 'Data unavailable'}</span>
+          </div>
+          <div class="kpi-main-row">
+            <div class="kpi-value" style="${openCases === null ? 'font-size:17px; color:var(--text-muted);' : ''}">${openValStr}${openCases !== null ? '<span class="unit">cases</span>' : ''}</div>
+            <div class="kpi-variance ${openCases !== null ? 'neg' : ''}">80% alert line</div>
+          </div>
+          <div class="kpi-meta">
+            <span>Control: <strong>Internal MBE alert</strong></span>
+            <span>Legal Standard: <strong>100%</strong></span>
+          </div>
+        </div>
+        <div class="kpi-bottom">
+          <span class="kpi-foot-note">View regulated complaint clocks</span>
+        </div>
+      </button>
+    `;
+
+    return `
+      <div class="view-bar">
+        <div class="active-view-title">Customer Service &amp; Complaints</div>
+      </div>
+
+      <section class="kpi-grid-4" aria-label="Customer Service and Complaints Scorecard">
+        ${renderKPICard("fcr")}
+        ${renderKPICard("complaint_ref")}
+        ${renderKPICard("complaint_answer")}
+        ${openCaseCardHTML}
+      </section>
+
+      <section class="mid-grid-service" aria-label="Service and Complaint Trends">
+        ${renderHistoricalLineChart("fcr", 230)}
+        ${renderWeeklyComplianceChart()}
+      </section>
+
+      <section class="bottom-grid" aria-label="Supporting Indicators and Management Actions">
+        ${renderServiceSupportingPanel()}
+        ${renderActionsPanel("service", "Management Actions")}
+      </section>
+    `;
+  }
+
+  // Modal Historical Line Chart SVG (Proportional Month Scale 0, 6, 9, 12)
+  function buildModalHistoryChartSVG(kpi, upToPeriod) {
+    const series = getFilteredSeries(kpi, upToPeriod).filter(d => d.actual !== null && d.actual !== undefined);
+    if (series.length < 2) return "";
+
+    const w = 560, h = 150;
+    const leftPad = 46, rightPad = 64, topPad = 18, bottomPad = 26;
+    const chartW = w - leftPad - rightPad;
+    const chartH = h - topPad - bottomPad;
+
+    const allVals = series.flatMap(d => [d.actual, d.plan].filter(v => v !== null && v !== undefined));
+    if (kpi.target24 !== null) allVals.push(kpi.target24);
+    const rawMin = Math.min(...allVals);
+    const rawMax = Math.max(...allVals);
+    const padVal = (rawMax - rawMin) * 0.18 || 5;
+    const minY = Math.max(0, Math.floor((rawMin - padVal) / 5) * 5);
+    const maxY = Math.ceil((rawMax + padVal) / 5) * 5;
+
+    const xScale = m => leftPad + (m / 12) * chartW;
+    const yScale = v => topPad + chartH - ((v - minY) / (maxY - minY)) * chartH;
+
+    const midY = (minY + maxY) / 2;
+    const yTicks = [minY, midY, maxY];
+
+    const gridSVG = yTicks.map(t => {
+      const y = yScale(t);
+      const label = Number.isInteger(t) ? t : t.toFixed(1);
+      return `
+        <line x1="${leftPad}" y1="${y}" x2="${leftPad + chartW}" y2="${y}" stroke="#E8EEF2" stroke-width="1" />
+        <text x="${leftPad - 6}" y="${y + 3.5}" text-anchor="end" font-size="10" fill="#647483">${label}${kpi.unit === "%" ? "%" : ""}</text>
+      `;
+    }).join("");
+
+    const monthTicks = [0, 6, 9, 12];
+    const currentM = PERIOD_MONTHS[upToPeriod];
+    const xAxisSVG = monthTicks.map(m => {
+      const x = xScale(m);
+      return `
+        <text x="${x}" y="${topPad + chartH + 17}" text-anchor="middle" font-size="10"
+              font-weight="${m === currentM ? '700' : '400'}"
+              fill="${m > currentM ? '#9AA6B2' : '#14222E'}">Month ${m}</text>
+      `;
+    }).join("");
+
+    let refSVG = "";
+    if (kpi.target24 !== null) {
+      const yT = yScale(kpi.target24);
+      refSVG = `
+        <line x1="${leftPad}" y1="${yT}" x2="${leftPad + chartW}" y2="${yT}" stroke="#198754" stroke-width="1.2" stroke-dasharray="3,3" />
+        <text x="${leftPad + chartW + 5}" y="${yT + 3.5}" font-size="9.5" font-weight="600" fill="#198754">${kpi.type === "compliance" ? "Std" : "M24"}: ${kpi.target24}${kpi.unit === "%" ? "%" : ""}</text>
+      `;
+    }
+
+    const planSeries = series.filter(d => d.plan !== null && d.plan !== undefined);
+    const planLine = planSeries.length >= 2
+      ? `<polyline fill="none" stroke="#8C9BA8" stroke-width="1.5" stroke-dasharray="4,3" points="${planSeries.map(d => `${xScale(d.month)},${yScale(d.plan)}`).join(" ")}" />`
+      : "";
+
+    const actualLine = `<polyline fill="none" stroke="#117785" stroke-width="2.4" points="${series.map(d => `${xScale(d.month)},${yScale(d.actual)}`).join(" ")}" />`;
+
+    const dots = series.map(d => {
+      const cx = xScale(d.month);
+      const cy = yScale(d.actual);
+      const valStr = formatNumber(d.actual, kpi.unit) + (kpi.unit === "%" ? "%" : "");
+      return `
+        <circle cx="${cx}" cy="${cy}" r="4" fill="#117785" stroke="#FFFFFF" stroke-width="1.5" />
+        <text x="${cx}" y="${cy - 7}" text-anchor="middle" font-size="10" font-weight="700" fill="#11283B">${valStr}</text>
+      `;
+    }).join("");
+
+    return `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="auto" role="img" aria-label="Historical line chart up to ${PERIOD_LABELS[upToPeriod]}">
+        ${gridSVG}
+        ${refSVG}
+        ${planLine}
+        ${actualLine}
+        ${dots}
+        ${xAxisSVG}
+      </svg>
+    `;
+  }
+
+  // Modal Management
+  function openModal(kicker, title, bodyHTML, triggerElement) {
+    lastTriggerEl = triggerElement || document.activeElement;
+    modalKickerEl.textContent = kicker;
+    modalTitleEl.textContent = title;
+    modalBodyEl.innerHTML = bodyHTML;
+    modalEl.classList.add("open");
+    modalCloseBtn.focus();
+  }
+
+  function closeModal() {
+    modalEl.classList.remove("open");
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      lastTriggerEl.focus();
+    }
+  }
+
+  function showMethodologyModal(triggerEl) {
+    openModal(
+      "Governance & Calculation Rules",
+      "Performance Status Methodology",
+      `
+        <div class="modal-section">
+          <div class="modal-section-title">Progress-Against-Plan Formula</div>
+          <p class="modal-text">
+            <strong>Higher-is-better KPIs:</strong> (Actual &minus; Baseline) &divide; (Period Plan &minus; Baseline) &times; 100<br>
+            <strong>Lower-is-better KPIs:</strong> (Baseline &minus; Actual) &divide; (Baseline &minus; Period Plan) &times; 100
+          </p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Outcome KPI Status Thresholds (FR9)</div>
+          <ul class="modal-list">
+            <li><strong>Green — On track:</strong> At least 90% of expected improvement achieved against the linear period plan.</li>
+            <li><strong>Amber — Watch:</strong> 60% to below 90% of expected improvement achieved.</li>
+            <li><strong>Red — Critical:</strong> Below 60% of expected improvement achieved.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Complaint Compliance Thresholds (100% CBE Standard)</div>
+          <ul class="modal-list">
+            <li><strong>Green — On track:</strong> 100% compliance with the applicable regulatory deadline.</li>
+            <li><strong>Amber — Watch:</strong> 95% to below 100% compliance (signals a compliance gap requiring operational recovery).</li>
+            <li><strong>Red — Critical:</strong> Below 95% compliance.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Comparison Mode Behavior</div>
+          <p class="modal-text">Changing <em>Compare To</em> updates the variance badge and reference line across cards and charts. Performance status always remains evaluated against the applicable linear period plan (or 100% legal standard for complaint compliance).</p>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showKPIDrilldown(kpiId, triggerEl) {
+    if (kpiId === "complaint_combined") {
+      const refKpi = KPI_DATA.complaint_ref;
+      const ansKpi = KPI_DATA.complaint_answer;
+      const refActual = refKpi.actual[state.period];
+      const ansActual = ansKpi.actual[state.period];
+      const openCases = OPEN_CASES_80_ALERT[state.period];
+      const visiblePeriods = ["M6", "M9", "M12"].slice(0, ["M6", "M9", "M12"].indexOf(state.period) + 1);
+
+      const histCols = visiblePeriods.map(p => `<th>${PERIOD_SHORT[p]}</th>`).join("");
+      const refCells = visiblePeriods.map(p => `<td>${refKpi.actual[p]}%</td>`).join("");
+      const ansCells = visiblePeriods.map(p => `<td>${ansKpi.actual[p]}%</td>`).join("");
+
+      openModal(
+        "Regulatory Compliance Detail · " + PERIOD_LABELS[state.period],
+        "Complaint Deadline Compliance",
+        `
+          <div class="modal-grid">
+            <div class="modal-stat">
+              <div class="modal-stat-label">Reference Number Compliance (${PERIOD_SHORT[state.period]})</div>
+              <div class="modal-stat-val">${refActual}% (Standard: 100%)</div>
+            </div>
+            <div class="modal-stat">
+              <div class="modal-stat-label">Complaint Answer Compliance (${PERIOD_SHORT[state.period]})</div>
+              <div class="modal-stat-val">${ansActual}% (Standard: 100%)</div>
+            </div>
+            <div class="modal-stat">
+              <div class="modal-stat-label">Baseline</div>
+              <div class="modal-stat-val">Data unavailable</div>
+            </div>
+            <div class="modal-stat">
+              <div class="modal-stat-label">Open Cases at 80% Alert Line</div>
+              <div class="modal-stat-val">${openCases !== null ? openCases + " cases" : "Data unavailable"}</div>
+            </div>
+          </div>
+          <div class="modal-section">
+            <div class="modal-section-title">Definitions</div>
+            <p class="modal-text"><strong>Complaint reference compliance:</strong> Percentage of formal complaints receiving a reference number within two working days.<br>
+            <strong>Complaint answer compliance:</strong> Percentage of formal complaints receiving a written answer within the applicable regulatory deadline, normally 15 business days, subject to applicable exceptions.</p>
+          </div>
+          <div class="modal-section">
+            <div class="modal-section-title">Observed Performance Up to ${PERIOD_LABELS[state.period]}</div>
+            <table class="mini-table">
+              <thead><tr><th>Measure</th><th>Baseline</th>${histCols}<th>Standard</th></tr></thead>
+              <tbody>
+                <tr><td>Reference compliance</td><td>Data unavailable</td>${refCells}<td>100%</td></tr>
+                <tr><td>Answer compliance</td><td>Data unavailable</td>${ansCells}<td>100%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="modal-section">
+            <div class="modal-section-title">Proposed Data Source</div>
+            <p class="modal-text">Microsoft Dynamics 365 complaint records and deadline audit trail (FR6, NFR8).</p>
+          </div>
+        `,
+        triggerEl
+      );
+      return;
+    }
+
+    if (kpiId === "open_cases_80") {
+      showThreeClocksModal(triggerEl);
+      return;
+    }
+
+    const kpi = KPI_DATA[kpiId];
+    if (!kpi) return;
+
+    const st = computeKPIStatus(kpi, state.period);
+    const variance = computeVariance(kpi, state.period, state.compare);
+    const journeyActions = EXECUTIVE_ACTIONS[state.journey] || {};
+    const periodActions = journeyActions[state.period] || [];
+    const relatedAction = periodActions.find(a => a.id === kpi.relatedActionId) || periodActions[0];
+
+    const maxIdx = PERIOD_ORDER.indexOf(state.period);
+    const visiblePeriods = PERIOD_ORDER.slice(0, maxIdx + 1);
+
+    const chartSVG = buildModalHistoryChartSVG(kpi, state.period);
+    const histRows = visiblePeriods.map(p => {
+      const a = kpi.actual[p];
+      const pl = p === "Baseline" ? kpi.baseline : kpi.plan[p];
+      return `
+        <tr>
+          <td>${PERIOD_LABELS[p]}</td>
+          <td><strong>${formatValueWithUnit(a, kpi.unit)}</strong></td>
+          <td>${pl !== null && pl !== undefined ? formatValueWithUnit(pl, kpi.unit) : "No approved target"}</td>
+        </tr>
+      `;
+    }).join("");
+
+    openModal(
+      "KPI Detail · " + PERIOD_LABELS[state.period],
+      kpi.title,
+      `
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <div class="modal-stat-label">Current Value (${PERIOD_SHORT[state.period]})</div>
+            <div class="modal-stat-val">${formatValueWithUnit(st.actual, kpi.unit)}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Status &amp; Comparison</div>
+            <div class="modal-stat-val">${st.statusLabel} · ${variance.text}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Baseline &rarr; Period Plan</div>
+            <div class="modal-stat-val">${kpi.baseline !== null ? formatValueWithUnit(kpi.baseline, kpi.unit) : "Baseline unavailable"} &rarr; ${st.plan !== null ? formatValueWithUnit(st.plan, kpi.unit) : "No approved target"}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Month 24 Target</div>
+            <div class="modal-stat-val">${kpi.target24 !== null ? formatValueWithUnit(kpi.target24, kpi.unit) : "No approved target"}</div>
+          </div>
+        </div>
+        ${st.progressPct !== null ? `
+          <div class="modal-section">
+            <div class="modal-section-title">Progress Achievement</div>
+            <p class="modal-text"><strong>${st.progressPct.toFixed(1).replace(/\.0$/, "")}% of expected improvement achieved</strong> against the ${PERIOD_LABELS[state.period]} linear plan.</p>
+          </div>
+        ` : ""}
+        <div class="modal-section">
+          <div class="modal-section-title">Definition</div>
+          <p class="modal-text">${kpi.definition}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Historical Trend Up to ${PERIOD_LABELS[state.period]}</div>
+          ${chartSVG ? `<div style="margin-bottom:8px;">${chartSVG}</div>` : ""}
+          <table class="mini-table">
+            <thead><tr><th>Observation</th><th>Illustrative Actual</th><th>Linear Plan / Standard</th></tr></thead>
+            <tbody>${histRows}</tbody>
+          </table>
+          <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">${kpi.dataOrigin}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Proposed Data Source</div>
+          <p class="modal-text">${kpi.sourceSystem}</p>
+        </div>
+        ${relatedAction ? `
+          <div class="modal-section">
+            <div class="modal-section-title">Relevant Management Action (${PERIOD_SHORT[state.period]})</div>
+            <p class="modal-text"><strong>${relatedAction.title}:</strong> ${relatedAction.decision}</p>
+          </div>
+        ` : ""}
+      `,
+      triggerEl
+    );
+  }
+
+  function showThreeClocksModal(triggerEl) {
+    const openCases = OPEN_CASES_80_ALERT[state.period];
+    openModal(
+      "Complaint Deadline Governance (FR6 / NFR8)",
+      "Three Regulated Complaint Clocks & Preventive Alert",
+      `
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <div class="modal-stat-label">Open Cases at 80% Alert Line (${PERIOD_SHORT[state.period]})</div>
+            <div class="modal-stat-val">${openCases !== null ? openCases + " open cases" : "Data unavailable"}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Preventive Warning Threshold</div>
+            <div class="modal-stat-val">80% of deadline elapsed (NFR8)</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">The Three Regulated Complaint Clocks (CBE Rules)</div>
+          <ol class="modal-list">
+            <li><strong>Reference number clock:</strong> Issued immediately or within a maximum of <strong>two working days</strong> from complaint submission.</li>
+            <li><strong>Initial answer clock:</strong> Issued normally within <strong>15 business days</strong>, subject to applicable regulatory exceptions (such as third-party payment disputes).</li>
+            <li><strong>Second answer clock (following customer objection):</strong> The customer may object within <strong>15 business days</strong> of receiving the initial answer; the bank must issue a second answer within a further <strong>15 business days</strong>.</li>
+          </ol>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Control Distinction</div>
+          <p class="modal-text">The 80% deadline alert threshold is an internal MBE preventive control under NFR8, not a regulatory requirement. Proposed data source: Microsoft Dynamics 365 complaint records and deadline audit trail.</p>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showFunnelStageModal(stageIdx, triggerEl) {
+    const st = FUNNEL_M12[stageIdx];
+    if (!st) return;
+    const stageConv = stageIdx === 0 ? "100%" : ((st.count / st.prevCount) * 100).toFixed(1).replace(/\.0$/, "") + "%";
+
+    const causesHTML = st.causes.map(c => {
+      let badgeClass = "tag-hypothesis";
+      if (c.basis.toLowerCase().includes("confirmed")) badgeClass = "tag-confirmed";
+      else if (c.basis.toLowerCase().includes("research")) badgeClass = "tag-research";
+      return `
+        <li>
+          <span class="tag-badge ${badgeClass}">${c.basis}</span>
+          ${c.text}
+        </li>
+      `;
+    }).join("");
+
+    openModal(
+      "Onboarding Funnel Stage · Month 12 Cohort [A]",
+      st.stage,
+      `
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <div class="modal-stat-label">Customers Reaching Stage</div>
+            <div class="modal-stat-val">${st.count} of 100 started</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Loss From Previous Stage</div>
+            <div class="modal-stat-val">${stageIdx === 0 ? "0 (Cohort start)" : st.loss + " customers"}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Cumulative Conversion</div>
+            <div class="modal-stat-val">${st.count}%</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Stage-to-Stage Conversion</div>
+            <div class="modal-stat-val">${stageConv}</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Stage Summary</div>
+          <p class="modal-text">${st.summary}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Evidence Classification</div>
+          <ul class="modal-list">${causesHTML}</ul>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Analytical Boundary</div>
+          <p class="modal-text">${st.note}</p>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showActionModal(actionId, triggerEl) {
+    const journeyActions = EXECUTIVE_ACTIONS[state.journey] || {};
+    const periodActions = journeyActions[state.period] || [];
+    const act = periodActions.find(a => a.id === actionId);
+    if (!act) return;
+
+    openModal(
+      "Governance Action Brief · " + PERIOD_LABELS[state.period],
+      act.title,
+      `
+        <div class="modal-section">
+          <div class="modal-section-title">Issue</div>
+          <p class="modal-text">${act.issue}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Relevant Illustrative Evidence</div>
+          <p class="modal-text">${act.evidence}</p>
+        </div>
+        <div class="modal-grid" style="margin-top:10px;">
+          <div class="modal-stat">
+            <div class="modal-stat-label">Accountable Role</div>
+            <div class="modal-stat-val" style="font-size:12.5px;">${act.accountable}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Applicable Milestone or Gate</div>
+            <div class="modal-stat-val" style="font-size:12.5px;">${act.gate}</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Decision Required</div>
+          <p class="modal-text">${act.decision}</p>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  // Tooltip & Keyboard Interaction Binding
+  function showTooltipForElement(el, clientX, clientY) {
+    const title = el.getAttribute("data-tip-title");
+    const body = el.getAttribute("data-tip-body");
+    if (!title) return;
+    tooltipEl.innerHTML = `<strong>${title}</strong>${body}`;
+    tooltipEl.style.display = "block";
+
+    let x = clientX + 12;
+    let y = clientY + 12;
+    const rect = tooltipEl.getBoundingClientRect();
+    if (x + rect.width > window.innerWidth - 10) {
+      x = clientX - rect.width - 12;
+    }
+    if (y + rect.height > window.innerHeight - 10) {
+      y = clientY - rect.height - 12;
+    }
+    tooltipEl.style.left = Math.max(8, x) + "px";
+    tooltipEl.style.top = Math.max(8, y) + "px";
+  }
+
+  function hideTooltip() {
+    tooltipEl.style.display = "none";
+  }
+
+  function bindInteractiveEvents() {
+    // KPI Cards
+    rootEl.querySelectorAll(".kpi-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        showKPIDrilldown(btn.getAttribute("data-kpi-id"), btn);
+      });
+    });
+
+    // Interactive Bullet Bars
+    rootEl.querySelectorAll(".interactive-bar").forEach(bar => {
+      const activate = () => showKPIDrilldown(bar.getAttribute("data-kpi-id"), bar);
+      bar.addEventListener("click", activate);
+      bar.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+    });
+
+    // Funnel Stage Bars
+    rootEl.querySelectorAll(".funnel-stage-bar").forEach(bar => {
+      const activate = () => {
+        const idx = parseInt(bar.getAttribute("data-stage-idx"), 10);
+        showFunnelStageModal(idx, bar);
+      };
+      bar.addEventListener("click", activate);
+      bar.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+    });
+
+    // Action Buttons
+    rootEl.querySelectorAll(".action-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        showActionModal(btn.getAttribute("data-action-id"), btn);
+      });
+    });
+
+    // Three Clocks Button
+    const clocksBtn = document.getElementById("btnComplaintClocks");
+    if (clocksBtn) {
+      clocksBtn.addEventListener("click", () => showThreeClocksModal(clocksBtn));
+    }
+
+    // Mouse + Keyboard Focus Tooltips
+    rootEl.querySelectorAll("[data-tip-title]").forEach(el => {
+      el.addEventListener("mouseenter", e => {
+        showTooltipForElement(el, e.clientX, e.clientY);
+      });
+      el.addEventListener("mousemove", e => {
+        showTooltipForElement(el, e.clientX, e.clientY);
+      });
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("focus", () => {
+        const box = el.getBoundingClientRect();
+        showTooltipForElement(el, box.left + box.width / 2, box.top);
+      });
+      el.addEventListener("blur", hideTooltip);
+    });
+  }
+
+  // Main Render Function
+  function renderDashboard() {
+    headerBadgeEl.textContent = PERIOD_LABELS[state.period];
+    hideTooltip();
+
+    if (state.journey === "onboarding") {
+      rootEl.innerHTML = buildOnboardingView();
+    } else if (state.journey === "service") {
+      rootEl.innerHTML = buildServiceView();
+    } else {
+      rootEl.innerHTML = buildOverallView();
+    }
+
+    bindInteractiveEvents();
+  }
+
+  // Filter Event Listeners
+  filterJourneyEl.addEventListener("change", e => {
+    state.journey = e.target.value;
+    closeModal();
+    renderDashboard();
+  });
+
+  filterPeriodEl.addEventListener("change", e => {
+    state.period = e.target.value;
+    closeModal();
+    renderDashboard();
+  });
+
+  filterCompareEl.addEventListener("change", e => {
+    state.compare = e.target.value;
+    renderDashboard();
+  });
+
+  btnResetEl.addEventListener("click", () => {
+    state.journey = "overall";
+    state.period = "M12";
+    state.compare = "plan";
+
+    filterJourneyEl.value = "overall";
+    filterPeriodEl.value = "M12";
+    filterCompareEl.value = "plan";
+
+    closeModal();
+    renderDashboard();
+  });
+
+  btnMethodologyEl.addEventListener("click", () => {
+    showMethodologyModal(btnMethodologyEl);
+  });
+
+  // Modal Close Handlers & Focus Trap
+  modalCloseBtn.addEventListener("click", closeModal);
+  modalEl.addEventListener("click", e => {
+    if (e.target === modalEl) closeModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (!modalEl.classList.contains("open")) return;
+    if (e.key === "Escape") {
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = modalEl.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // Initial Render
+  renderDashboard();
+})();
+</script>
+</body>
+</html>
